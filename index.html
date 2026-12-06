@@ -3,90 +3,207 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kalkilatè Trading</title>
+  <title>Kalkilatè Sesyon Trading VIP</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; padding: 20px; max-width: 480px; margin: auto; }
-    h2 { text-align: center; color: #38bdf8; }
-    .group { margin-bottom: 12px; }
-    label { display: block; font-size: 14px; margin-bottom: 4px; color: #cbd5e1; }
-    input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: white; box-sizing: border-box; font-size: 16px; }
-    button { width: 100%; padding: 12px; background: #22c55e; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
-    .result { margin-top: 20px; background: #1e293b; padding: 15px; border-radius: 8px; border: 1px solid #334155; }
-    .row { display: flex; justify-content: space-between; margin-bottom: 8px; border-bottom: 1px solid #334155; padding-bottom: 4px; }
-    table { width: 100%; margin-top: 10px; border-collapse: collapse; text-align: center; }
-    th, td { padding: 8px; border: 1px solid #334155; }
-    th { background: #0f172a; color: #38bdf8; }
+    body { font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; padding: 14px; max-width: 480px; margin: auto; }
+    h2 { text-align: center; color: #38bdf8; margin: 6px 0 14px; font-size: 19px; }
+    .card { background: #1e293b; padding: 14px; border-radius: 10px; border: 1px solid #334155; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .group { margin-bottom: 8px; }
+    label { display: block; font-size: 12px; margin-bottom: 4px; color: #cbd5e1; }
+    input { width: 100%; padding: 9px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box; font-size: 15px; }
+    .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; color: white; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-start { background: #3b82f6; margin-top: 6px; }
+    .btn-win { background: #22c55e; font-size: 17px; padding: 14px; }
+    .btn-loss { background: #ef4444; font-size: 17px; padding: 14px; }
+    .btn-unlock { background: #475569; font-size: 12px; padding: 8px; margin-top: 8px; }
+    .next-box { background: #0f172a; border: 2px solid #38bdf8; border-radius: 10px; padding: 12px; text-align: center; margin-bottom: 12px; }
+    .badge { display: inline-block; background: #1e3a8a; color: #93c5fd; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; margin-bottom: 6px; }
+    .next-amount { font-size: 34px; font-weight: bold; color: #38bdf8; margin: 4px 0; }
+    .row { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13px; border-bottom: 1px solid #334155; padding-bottom: 4px; }
+    .alert { padding: 12px; border-radius: 8px; text-align: center; font-weight: bold; margin-bottom: 12px; display: none; font-size: 14px; }
+    .alert-win { background: #14532d; color: #4ade80; border: 1px solid #22c55e; }
+    .alert-loss { background: #7f1d1d; color: #fca5a5; border: 1px solid #ef4444; }
+    .alert-info { background: #1e3a8a; color: #93c5fd; border: 1px solid #3b82f6; }
+    .lock-panel { background: #450a0a; border: 1px solid #ef4444; padding: 12px; border-radius: 8px; text-align: center; margin-bottom: 12px; display: none; }
+    .timer { font-size: 22px; font-weight: bold; color: #fbbf24; margin: 6px 0; }
+    table { width: 100%; margin-top: 8px; border-collapse: collapse; text-align: center; font-size: 12px; }
+    th, td { padding: 6px; border-bottom: 1px solid #334155; }
+    th { color: #94a3b8; }
+    #loginScreen { margin-top: 40px; }
+    #appScreen { display: none; }
   </style>
 </head>
 <body>
 
-  <h2>Kalkilatè Sesyon Trading</h2>
+  <!-- EKRAN AKSÈ ITILIZATÈ -->
+  <div id="loginScreen" class="card">
+    <h2>🔒 Aksè Kalkilatè VIP</h2>
+    <p style="font-size:13px; color:#94a3b8; text-align:center;">Antre kòd aksè administratè a ba ou a pou w itilize kalkilatè a.</p>
+    <div class="group">
+      <label>Kòd Aksè Itilizatè</label>
+      <input type="text" id="accessCodeInput" placeholder="Ekzanp: VIP2026">
+    </div>
+    <button class="btn btn-start" onclick="checkAccess()">Antre nan Kalkilatè a</button>
+    <div id="loginError" style="color:#ef4444; font-size:13px; text-align:center; margin-top:8px; display:none;">❌ Kòd sa a pa valid. Kontakte administratè a.</div>
+  </div>
 
-  <div class="group"><label>Balans ($)</label><input type="number" id="balance" value="24009.04" step="0.01"></div>
-  <div class="group"><label>Payout (%)</label><input type="number" id="payoutPercent" value="92"></div>
-  <div class="group"><label>Premye Miz ($)</label><input type="number" id="firstStake" value="306.58" step="0.01"></div>
-  <div class="group"><label>Limit Trades</label><input type="number" id="tradesLimit" value="9"></div>
-  <div class="group"><label>Viktwa Nesesè</label><input type="number" id="winsNeeded" value="2"></div>
-  <div class="group"><label>Pwofi Sib ($ - opsyonèl)</label><input type="number" id="targetWinProfit" value="349.75" step="0.01"></div>
-  <div class="group"><label>Miltiplikatè</label><input type="number" id="multiplier" value="2.1" step="0.1"></div>
+  <!-- APLIKASYON PRENSIPAL -->
+  <div id="appScreen">
+    <h2>Kalkilatè Sesyon Trading</h2>
 
-  <button onclick="runCalc()">Kalkile</button>
+    <!-- Paramèt -->
+    <div class="card">
+      <div class="grid">
+        <div class="group"><label>Kapital Depa ($ / €)</label><input type="number" id="startCap" value="100" step="0.01"></div>
+        <div class="group"><label>Payout (%)</label><input type="number" id="payout" value="90" step="1"></div>
+        <div class="group"><label>Pwofi Total Sib</label><input type="number" id="totalTarget" value="10" step="0.01"></div>
+        <div class="group"><label>Limit Pèt Maks</label><input type="number" id="maxLoss" value="10" step="0.01"></div>
+        <div class="group"><label>Kantite Sesyon (1 a 10)</label><input type="number" id="numSessions" value="3" min="1" max="10"></div>
+        <div class="group"><label>Trade pa Sesyon (1 a 10)</label><input type="number" id="maxClicks" value="6" min="1" max="10"></div>
+      </div>
+      <button class="btn btn-start" id="btnStart" onclick="initSession()">Kòmanse / Rekòmanse</button>
+    </div>
 
-  <div class="result" id="output"></div>
+    <!-- Blòk Sekirite 5 Èdtan -->
+    <div class="lock-panel" id="lockPanel">
+      <div id="lockReason" style="font-weight:bold; font-size:15px;"></div>
+      <div style="font-size:12px; color:#cbd5e1; margin-top:4px;">Kalkilatè a bloke pou 5 èdtan pou sekirite w :</div>
+      <div class="timer" id="lockTimer">05:00:00</div>
+      <button class="btn btn-unlock" onclick="unlockManual()">🔓 Paramèt : Anile pòz la pou kontinye</button>
+    </div>
+
+    <!-- Tablo Operasyon an Dirèk -->
+    <div class="card">
+      <div id="statusAlert" class="alert"></div>
+
+      <div class="next-box">
+        <div class="badge" id="sessionBadge">Sesyon 1 / 3 • Trade 1 / 6</div>
+        <div style="font-size: 12px; color: #94a3b8;">Montan pou w jwe sou pwochen operasyon an</div>
+        <div class="next-amount" id="nextStake">3.70</div>
+        <div style="font-size: 12px; color: #94a3b8;" id="calcDetail">3.70% kapital • Pwofi nèt si w genyen : +3.33</div>
+      </div>
+
+      <div class="grid" style="margin-bottom: 12px;">
+        <button class="btn btn-win" id="btnWin" onclick="recordTrade(true)">✅ GENYEN (+)</button>
+        <button class="btn btn-loss" id="btnLoss" onclick="recordTrade(false)">❌ PÈDI (-)</button>
+      </div>
+
+      <div class="row"><span>Kapital Aktyèl :</span><strong id="curCap">100.00</strong></div>
+      <div class="row"><span>Pwofi / Pèt Total :</span><strong id="netPnL">0.00</strong></div>
+      <div class="row"><span>Objektif pou chak Sesyon :</span><strong id="sessionGoalText">3.33</strong></div>
+      <div class="row"><span>Pèt nan Sesyon sa a :</span><strong id="sessionLossText" style="color:#ef4444;">0.00</strong></div>
+      <div class="row"><span>Maj Pèt ki Rete :</span><strong id="remLossText">10.00</strong></div>
+
+      <table>
+        <thead><tr><th>Ses.</th><th>Trade</th><th>Miz</th><th>Rezilta</th><th>Kapital</th></tr></thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+  </div>
 
   <script>
-    function calculateSession({ balance, payoutPercent, firstStake, tradesLimit, winsNeeded, targetWinProfit, multiplier = 2.1 }) {
-      const payout = payoutPercent / 100;
-      const firstTradeProfit = Number((firstStake * payout).toFixed(2));
-      const netProfit = (targetWinProfit !== undefined && !isNaN(targetWinProfit))
-        ? Number(targetWinProfit.toFixed(2))
-        : Number((firstTradeProfit * winsNeeded).toFixed(2));
-      const finalCapital = Number((balance + netProfit).toFixed(2));
-      const accountGainPercent = Number(((netProfit / balance) * 100).toFixed(2));
-      const tradeLossLimit = Math.max(0, tradesLimit - winsNeeded);
+    // LIS KÒD AKSÈ OU BAY ITILIZATÈ YO (Ou ka ajoute oswa efase kòd isit la)
+    const VALID_CODES = ['ADMIN2026', 'VIP01', 'VIP02', 'VIP03', 'TRADER1'];
 
-      const stakeSequence = [];
-      let currentStake = firstStake;
-      for (let i = 1; i <= Math.min(tradesLimit, 5); i++) {
-        stakeSequence.push({
-          attempt: i,
-          stake: Number(currentStake.toFixed(2)),
-          potentialWin: Number((currentStake * payout).toFixed(2))
-        });
-        currentStake = currentStake * multiplier;
+    const AUTH_KEY = 'calc_vip_authorized_code';
+    const LOCK_KEY = 'trading_calc_lock_until';
+    const LOCK_MSG_KEY = 'trading_calc_lock_msg';
+    let lockInterval = null;
+    let state = {};
+
+    function checkAccess() {
+      const code = document.getElementById('accessCodeInput').value.trim().toUpperCase();
+      if (VALID_CODES.includes(code)) {
+        localStorage.setItem(AUTH_KEY, code);
+        showApp();
+      } else {
+        document.getElementById('loginError').style.display = 'block';
       }
-
-      return { firstStake: Number(firstStake.toFixed(2)), firstTradeProfit, winProfit: netProfit, finalCapital, accountGainPercent: `+${accountGainPercent}%`, tradeLossLimit, stakeSequence };
     }
 
-    function runCalc() {
-      const data = {
-        balance: parseFloat(document.getElementById('balance').value),
-        payoutPercent: parseFloat(document.getElementById('payoutPercent').value),
-        firstStake: parseFloat(document.getElementById('firstStake').value),
-        tradesLimit: parseInt(document.getElementById('tradesLimit').value),
-        winsNeeded: parseInt(document.getElementById('winsNeeded').value),
-        targetWinProfit: parseFloat(document.getElementById('targetWinProfit').value),
-        multiplier: parseFloat(document.getElementById('multiplier').value) || 2.1
+    function showApp() {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('appScreen').style.display = 'block';
+      if (isLocked()) {
+        applyLockState();
+      } else {
+        initSession();
+      }
+    }
+
+    function parseNum(id) {
+      return parseFloat(document.getElementById(id).value.replace(',', '.')) || 0;
+    }
+
+    function clamp(val, min, max) {
+      return Math.min(Math.max(val, min), max);
+    }
+
+    function initSession() {
+      if (isLocked()) return;
+
+      const startCap = parseNum('startCap');
+      const payout = parseNum('payout');
+      const totalTarget = parseNum('totalTarget');
+      const maxLoss = parseNum('maxLoss');
+
+      const numSessions = clamp(parseInt(document.getElementById('numSessions').value) || 3, 1, 10);
+      const maxClicks = clamp(parseInt(document.getElementById('maxClicks').value) || 6, 1, 10);
+      document.getElementById('numSessions').value = numSessions;
+      document.getElementById('maxClicks').value = maxClicks;
+
+      const sessionGoal = Number((totalTarget / numSessions).toFixed(2));
+
+      state = {
+        startCap,
+        curCap: startCap,
+        payout: payout / 100,
+        totalTarget,
+        maxLoss,
+        numSessions,
+        maxClicks,
+        sessionGoal,
+        currentSession: 1,
+        currentClick: 1,
+        sessionLosses: 0,
+        history: []
       };
 
-      const res = calculateSession(data);
-      let rows = res.stakeSequence.map(s => `<tr><td>#${s.attempt}</td><td>$${s.stake}</td><td>$${s.potentialWin}</td></tr>`).join('');
-
-      document.getElementById('output').innerHTML = `
-        <div class="row"><span>Pwofi 1er Trade:</span><strong>$${res.firstTradeProfit}</strong></div>
-        <div class="row"><span>Pwofi Nèt Sib:</span><strong>$${res.winProfit}</strong></div>
-        <div class="row"><span>Kapital Final:</span><strong>$${res.finalCapital}</strong></div>
-        <div class="row"><span>Pwogrè Kont:</span><strong style="color:#22c55e">${res.accountGainPercent}</strong></div>
-        <div class="row"><span>Limit Pèt (Trades):</span><strong>${res.tradeLossLimit}</strong></div>
-        <table>
-          <thead><tr><th>Tantativ</th><th>Miz</th><th>Pwofi Posib</th></tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-      `;
+      hideAlert();
+      updateUI();
     }
 
-    runCalc();
-  </script>
-</body>
-</html>
+    function calculateNextStake() {
+      if (isLocked()) return 0;
+
+      const netPnL = state.curCap - state.startCap;
+      const remGlobalLoss = Math.max(0, state.maxLoss + netPnL);
+      const remGlobalProfit = Math.max(0, state.totalTarget - netPnL);
+
+      if (remGlobalLoss <= 0 || remGlobalProfit <= 0) return 0;
+
+      // Objektif sesyon an (ajiste si se dènye sesyon an)
+      const neededProfit = Math.min(state.sessionGoal, remGlobalProfit);
+
+      // Fòmil 1 sou 6 : (Tout pèt nan sesyon an + Pwofi sesyon an) / Payout
+      // Depi ou genyen 1 trade (menm 6èm nan), ou rekipere tout pèt yo + ou fè pwofi sesyon an
+      const idealStake = (state.sessionLosses + neededProfit) / state.payout;
+
+      // Sekirite : pa janm depase maj pèt global la ni kapital ou
+      const safeStake = Math.min(idealStake, remGlobalLoss, state.curCap);
+      return Math.max(0, Number(safeStake.toFixed(2)));
+    }
+
+    function recordTrade(isWin) {
+      if (isLocked()) return;
+
+      const stake = calculateNextStake();
+      if (stake <= 0) return;
+
+      let change = 0;
+      const sessNum = state.currentSession;
+      const clickNum = state.currentClick;
+
+      if (isWin) {
