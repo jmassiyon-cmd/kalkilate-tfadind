@@ -7,17 +7,20 @@
   <style>
     body { font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; padding: 14px; max-width: 480px; margin: auto; }
     h2 { text-align: center; color: #38bdf8; margin: 6px 0 14px; font-size: 19px; }
+    h3 { color: #38bdf8; font-size: 15px; margin: 0 0 8px; }
     .card { background: #1e293b; padding: 14px; border-radius: 10px; border: 1px solid #334155; margin-bottom: 12px; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .group { margin-bottom: 8px; }
+    .group { margin-bottom: 10px; }
     label { display: block; font-size: 12px; margin-bottom: 4px; color: #cbd5e1; }
-    input { width: 100%; padding: 9px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box; font-size: 15px; }
-    .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; color: white; }
+    input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box; font-size: 15px; }
+    .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; color: white; margin-top: 4px; }
     .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .btn-start { background: #3b82f6; margin-top: 6px; }
+    .btn-start { background: #3b82f6; }
+    .btn-reg { background: #0ea5e9; }
     .btn-win { background: #22c55e; font-size: 17px; padding: 14px; }
     .btn-loss { background: #ef4444; font-size: 17px; padding: 14px; }
     .btn-unlock { background: #475569; font-size: 12px; padding: 8px; margin-top: 8px; }
+    .btn-admin { background: transparent; border: 1px solid #475569; color: #94a3b8; font-size: 12px; padding: 8px; margin-top: 10px; }
     .next-box { background: #0f172a; border: 2px solid #38bdf8; border-radius: 10px; padding: 12px; text-align: center; margin-bottom: 12px; }
     .badge { display: inline-block; background: #1e3a8a; color: #93c5fd; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; margin-bottom: 6px; }
     .next-amount { font-size: 34px; font-weight: bold; color: #38bdf8; margin: 4px 0; }
@@ -26,31 +29,80 @@
     .alert-win { background: #14532d; color: #4ade80; border: 1px solid #22c55e; }
     .alert-loss { background: #7f1d1d; color: #fca5a5; border: 1px solid #ef4444; }
     .alert-info { background: #1e3a8a; color: #93c5fd; border: 1px solid #3b82f6; }
+    .error-box { background: #450a0a; border: 1px solid #ef4444; color: #fca5a5; padding: 10px; border-radius: 8px; font-size: 13px; text-align: center; margin-top: 10px; display: none; font-weight: bold; }
+    .success-box { background: #14532d; border: 1px solid #22c55e; color: #4ade80; padding: 10px; border-radius: 8px; font-size: 13px; text-align: center; margin-top: 10px; display: none; }
     .lock-panel { background: #450a0a; border: 1px solid #ef4444; padding: 12px; border-radius: 8px; text-align: center; margin-bottom: 12px; display: none; }
     .timer { font-size: 22px; font-weight: bold; color: #fbbf24; margin: 6px 0; }
     table { width: 100%; margin-top: 8px; border-collapse: collapse; text-align: center; font-size: 12px; }
     th, td { padding: 6px; border-bottom: 1px solid #334155; }
     th { color: #94a3b8; }
-    #loginScreen { margin-top: 40px; }
+    #loginScreen { margin-top: 20px; }
     #appScreen { display: none; }
+    #adminPanel { display: none; background: #0f172a; border: 1px dashed #38bdf8; padding: 12px; border-radius: 8px; margin-top: 10px; }
+    .divider { border-top: 1px solid #334155; margin: 16px 0; }
   </style>
 </head>
 <body>
 
-  <!-- EKRAN AKSÈ ITILIZATÈ -->
+  <!-- EKRAN AKSÈ AK ENSKRIPSYON -->
   <div id="loginScreen" class="card">
     <h2>🔒 Aksè Kalkilatè VIP</h2>
-    <p style="font-size:13px; color:#94a3b8; text-align:center;">Antre kòd aksè administratè a ba ou a pou w itilize kalkilatè a.</p>
+    <p style="font-size:13px; color:#94a3b8; text-align:center;">Antre kòd aksè ou a oswa enskri ak email ou pou w mande otorizasyon.</p>
+    
+    <!-- Koneksyon ak Kòd -->
     <div class="group">
-      <label>Kòd Aksè Itilizatè</label>
-      <input type="text" id="accessCodeInput" placeholder="Ekzanp: Junior505">
+      <label>Email ou (Itilizatè)</label>
+      <input type="email" id="userEmailInput" placeholder="ekzanp@gmail.com">
+    </div>
+    <div class="group">
+      <label>Kòd Aksè Otorize</label>
+      <input type="text" id="accessCodeInput" placeholder="Antre kòd aksè ou a">
     </div>
     <button class="btn btn-start" onclick="checkAccess()">Antre nan Kalkilatè a</button>
-    <div id="loginError" style="color:#ef4444; font-size:13px; text-align:center; margin-top:8px; display:none;">❌ Kòd sa a pa valid. Kontakte administratè a.</div>
+    
+    <!-- Mesaj Erè Aksè -->
+    <div id="loginError" class="error-box">
+      ⛔ ERÈ AKSÈ : Kòd aksè a oswa email la pa valid. Kontakte administratè a pou otorizasyon.
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Seksyon Demand Enskripsyon pa Email -->
+    <h3>📩 Ou poko gen kòd ? Mande Aksè</h3>
+    <p style="font-size:12px; color:#94a3b8; margin-bottom:8px;">Antre email ou pou w voye yon demand otorizasyon bay administratè a :</p>
+    <div class="group">
+      <input type="email" id="regEmailInput" placeholder="Mete email ou isit la...">
+    </div>
+    <button class="btn btn-reg" onclick="requestAuthorization()">Voye Demand Enskripsyon</button>
+    <div id="regStatus" class="success-box"></div>
+
+    <!-- PARAMÈT OTORIZASYON ADMINISTRATÈ -->
+    <button class="btn btn-admin" onclick="toggleAdminPanel()">⚙️ Paramèt Otorizasyon (Admin)</button>
+    <div id="adminPanel">
+      <h3 style="color:#fbbf24;">🛡️ Panèl Otorizasyon Admin</h3>
+      <div class="group">
+        <label>Modpas Admin</label>
+        <input type="password" id="adminPassInput" placeholder="Modpas Admin">
+      </div>
+      <div class="group">
+        <label>Email pou Otorize (Ajoute nan lis lokal)</label>
+        <input type="email" id="approveEmailInput" placeholder="email.itilizate@gmail.com">
+      </div>
+      <div class="group">
+        <label>Kòd Aksè Aktif</label>
+        <input type="text" id="activeCodeDisplay" value="Rayur@505" readonly style="color:#4ade80; font-weight:bold;">
+      </div>
+      <button class="btn btn-win" style="font-size:13px; padding:10px;" onclick="authorizeUser()">✅ Konfime Otorizasyon Email sa a</button>
+      <div id="adminMsg" style="font-size:12px; margin-top:8px; text-align:center;"></div>
+    </div>
   </div>
 
   <!-- APLIKASYON PRENSIPAL -->
   <div id="appScreen">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span id="loggedUserBadge" style="font-size:11px; color:#94a3b8;"></span>
+      <button onclick="logout()" style="background:none; border:none; color:#ef4444; font-size:12px; cursor:pointer; font-weight:bold;">🚪 Dekonekte</button>
+    </div>
     <h2>Kalkilatè Sesyon Trading</h2>
 
     <!-- Paramèt -->
@@ -104,106 +156,10 @@
   </div>
 
   <script>
-    // LIS KÒD AKSÈ OU BAY ITILIZATÈ YO (Ou ka ajoute oswa efase kòd isit la)
-    const VALID_CODES = ['ADMIN2026', 'VIP01', 'VIP02', 'VIP03', 'Junior505'];
+    // ==========================================
+    // PARAMÈT OTORIZASYON & SEKIRITE
+    // ==========================================
+    const MASTER_ACCESS_CODE = 'Rayur@505';      // Kòd aksè egzak ou mande a
+    const ADMIN_PASSWORD     = 'ADMIN505';       // Modpas pou w louvri panèl admin nan
+    const ADMIN_EMAIL        = 'administrateur@example.com'; // <-- RANPLASE SA AK EMAIL PA W
 
-    const AUTH_KEY = 'calc_vip_authorized_code';
-    const LOCK_KEY = 'trading_calc_lock_until';
-    const LOCK_MSG_KEY = 'trading_calc_lock_msg';
-    let lockInterval = null;
-    let state = {};
-
-    function checkAccess() {
-      const code = document.getElementById('accessCodeInput').value.trim().toUpperCase();
-      if (VALID_CODES.includes(code)) {
-        localStorage.setItem(AUTH_KEY, code);
-        showApp();
-      } else {
-        document.getElementById('loginError').style.display = 'block';
-      }
-    }
-
-    function showApp() {
-      document.getElementById('loginScreen').style.display = 'none';
-      document.getElementById('appScreen').style.display = 'block';
-      if (isLocked()) {
-        applyLockState();
-      } else {
-        initSession();
-      }
-    }
-
-    function parseNum(id) {
-      return parseFloat(document.getElementById(id).value.replace(',', '.')) || 0;
-    }
-
-    function clamp(val, min, max) {
-      return Math.min(Math.max(val, min), max);
-    }
-
-    function initSession() {
-      if (isLocked()) return;
-
-      const startCap = parseNum('startCap');
-      const payout = parseNum('payout');
-      const totalTarget = parseNum('totalTarget');
-      const maxLoss = parseNum('maxLoss');
-
-      const numSessions = clamp(parseInt(document.getElementById('numSessions').value) || 3, 1, 10);
-      const maxClicks = clamp(parseInt(document.getElementById('maxClicks').value) || 6, 1, 10);
-      document.getElementById('numSessions').value = numSessions;
-      document.getElementById('maxClicks').value = maxClicks;
-
-      const sessionGoal = Number((totalTarget / numSessions).toFixed(2));
-
-      state = {
-        startCap,
-        curCap: startCap,
-        payout: payout / 100,
-        totalTarget,
-        maxLoss,
-        numSessions,
-        maxClicks,
-        sessionGoal,
-        currentSession: 1,
-        currentClick: 1,
-        sessionLosses: 0,
-        history: []
-      };
-
-      hideAlert();
-      updateUI();
-    }
-
-    function calculateNextStake() {
-      if (isLocked()) return 0;
-
-      const netPnL = state.curCap - state.startCap;
-      const remGlobalLoss = Math.max(0, state.maxLoss + netPnL);
-      const remGlobalProfit = Math.max(0, state.totalTarget - netPnL);
-
-      if (remGlobalLoss <= 0 || remGlobalProfit <= 0) return 0;
-
-      // Objektif sesyon an (ajiste si se dènye sesyon an)
-      const neededProfit = Math.min(state.sessionGoal, remGlobalProfit);
-
-      // Fòmil 1 sou 6 : (Tout pèt nan sesyon an + Pwofi sesyon an) / Payout
-      // Depi ou genyen 1 trade (menm 6èm nan), ou rekipere tout pèt yo + ou fè pwofi sesyon an
-      const idealStake = (state.sessionLosses + neededProfit) / state.payout;
-
-      // Sekirite : pa janm depase maj pèt global la ni kapital ou
-      const safeStake = Math.min(idealStake, remGlobalLoss, state.curCap);
-      return Math.max(0, Number(safeStake.toFixed(2)));
-    }
-
-    function recordTrade(isWin) {
-      if (isLocked()) return;
-
-      const stake = calculateNextStake();
-      if (stake <= 0) return;
-
-      let change = 0;
-      const sessNum = state.currentSession;
-      const clickNum = state.currentClick;
-
-      if (isWin) {
