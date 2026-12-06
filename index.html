@@ -44,12 +44,10 @@
 </head>
 <body>
 
-  <!-- EKRAN AKSÈ AK ENSKRIPSYON -->
   <div id="loginScreen" class="card">
     <h2>🔒 Aksè Kalkilatè VIP</h2>
     <p style="font-size:13px; color:#94a3b8; text-align:center;">Antre kòd aksè ou a oswa enskri ak email ou pou w mande otorizasyon.</p>
     
-    <!-- Koneksyon ak Kòd -->
     <div class="group">
       <label>Email ou (Itilizatè / Admin)</label>
       <input type="email" id="userEmailInput" placeholder="ekzanp@gmail.com">
@@ -60,14 +58,12 @@
     </div>
     <button class="btn btn-start" onclick="checkAccess()">Antre nan Kalkilatè a</button>
     
-    <!-- Mesaj Erè Aksè -->
     <div id="loginError" class="error-box">
       ⛔ ERÈ AKSÈ : Kòd aksè a oswa email la pa valid. Kontakte administratè a pou otorizasyon.
     </div>
 
     <div class="divider"></div>
 
-    <!-- Seksyon Demand Enskripsyon pa Email -->
     <h3>📩 Ou poko gen kòd ? Mande Aksè</h3>
     <p style="font-size:12px; color:#94a3b8; margin-bottom:8px;">Antre email ou pou w voye yon demand otorizasyon bay administratè a :</p>
     <div class="group">
@@ -76,7 +72,6 @@
     <button class="btn btn-reg" onclick="requestAuthorization()">Voye Demand Enskripsyon</button>
     <div id="regStatus" class="success-box"></div>
 
-    <!-- PARAMÈT OTORIZASYON ADMINISTRATÈ -->
     <button class="btn btn-admin" onclick="toggleAdminPanel()">⚙️ Paramèt Otorizasyon (Admin)</button>
     <div id="adminPanel">
       <h3 style="color:#fbbf24;">🛡️ Panèl Otorizasyon Admin</h3>
@@ -97,7 +92,6 @@
     </div>
   </div>
 
-  <!-- APLIKASYON PRENSIPAL -->
   <div id="appScreen">
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <span id="loggedUserBadge" style="font-size:11px; color:#94a3b8;"></span>
@@ -105,7 +99,6 @@
     </div>
     <h2>Kalkilatè Sesyon Trading</h2>
 
-    <!-- Paramèt -->
     <div class="card">
       <div class="grid">
         <div class="group"><label>Kapital Depa ($ / €)</label><input type="number" id="startCap" value="100" step="0.01"></div>
@@ -118,7 +111,6 @@
       <button class="btn btn-start" id="btnStart" onclick="initSession()">Kòmanse / Rekòmanse</button>
     </div>
 
-    <!-- Blòk Sekirite 5 Èdtan -->
     <div class="lock-panel" id="lockPanel">
       <div id="lockReason" style="font-weight:bold; font-size:15px;"></div>
       <div style="font-size:12px; color:#cbd5e1; margin-top:4px;">Kalkilatè a bloke pou 5 èdtan pou sekirite w :</div>
@@ -126,7 +118,6 @@
       <button class="btn btn-unlock" onclick="unlockManual()">🔓 Paramèt : Anile pòz la pou kontinye</button>
     </div>
 
-    <!-- Tablo Operasyon an Dirèk -->
     <div class="card">
       <div id="statusAlert" class="alert"></div>
 
@@ -154,14 +145,269 @@
       </table>
     </div>
   </div>
-
   <script>
-    // ==========================================
-    // PARAMÈT OTORIZASYON & SEKIRITE
-    // ==========================================
     const MASTER_ACCESS_CODE = 'Rayurn@505';
     const ADMIN_PASSWORD     = 'ADMIN505';
     const ADMIN_EMAIL        = 'massiyonreginald80@gmail.com';
 
     const AUTH_KEY           = 'calc_vip_auth_session';
     const APPROVED_LIST_KEY  = 'calc_vip_approved_emails';
+    const LOCK_KEY           = 'trading_calc_lock_until';
+    const LOCK_MSG_KEY       = 'trading_calc_lock_msg';
+
+    let lockInterval = null;
+    let state = {};
+
+    window.onload = function() {
+      const savedSession = localStorage.getItem(AUTH_KEY);
+      if (savedSession) {
+        const data = JSON.parse(savedSession);
+        if (data.email === ADMIN_EMAIL || data.code === MASTER_ACCESS_CODE) {
+          showApp(data.email);
+        }
+      }
+    };
+
+    function requestAuthorization() {
+      const email = document.getElementById('regEmailInput').value.trim();
+      const statusBox = document.getElementById('regStatus');
+      
+      if (!email || !email.includes('@')) {
+        alert("Tanpri antre yon adrès email ki valid.");
+        return;
+      }
+
+      const subject = encodeURIComponent("Demand Otorizasyon Kalkilatè VIP - " + email);
+      const body = encodeURIComponent("Bonjou Admin,\n\nMwen ta renmen jwenn otorizasyon ak kòd aksè pou m itilize Kalkilatè VIP a.\n\nEmail mwen : " + email + "\n\nMèsi.");
+      
+      statusBox.style.display = 'block';
+      statusBox.innerHTML = `✅ Demand pou <b>${email}</b> pare !<br>Si aplikasyon email ou a pa louvri otomatikman, <a href="mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}" style="color:#38bdf8;">klike isit la pou voye l</a>.`;
+      
+      window.location.href = `mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`;
+    }
+
+    function toggleAdminPanel() {
+      const panel = document.getElementById('adminPanel');
+      panel.style.display = (panel.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function authorizeUser() {
+      const pass = document.getElementById('adminPassInput').value;
+      const emailToApprove = document.getElementById('approveEmailInput').value.trim().toLowerCase();
+      const msg = document.getElementById('adminMsg');
+
+      if (pass !== ADMIN_PASSWORD) {
+        msg.style.color = '#ef4444';
+        msg.textContent = "❌ Modpas Admin pa kòrèk.";
+        return;
+      }
+      if (!emailToApprove || !emailToApprove.includes('@')) {
+        msg.style.color = '#ef4444';
+        msg.textContent = "❌ Antre yon email valid pou otorize.";
+        return;
+      }
+
+      let approved = JSON.parse(localStorage.getItem(APPROVED_LIST_KEY) || '[]');
+      if (!approved.includes(emailToApprove)) {
+        approved.push(emailToApprove);
+        localStorage.setItem(APPROVED_LIST_KEY, JSON.stringify(approved));
+      }
+
+      msg.style.color = '#4ade80';
+      msg.innerHTML = `✅ Email <b>${emailToApprove}</b> otorize! Voye kòd <b>${MASTER_ACCESS_CODE}</b> ba li.`;
+      document.getElementById('approveEmailInput').value = '';
+    }
+
+    function checkAccess() {
+      const email = document.getElementById('userEmailInput').value.trim().toLowerCase();
+      const code = document.getElementById('accessCodeInput').value.trim();
+      const errorBox = document.getElementById('loginError');
+
+      const isAdmin = (email === ADMIN_EMAIL);
+      const isValidUser = (email.includes('@') && code === MASTER_ACCESS_CODE);
+
+      if (isAdmin || isValidUser) {
+        errorBox.style.display = 'none';
+        localStorage.setItem(AUTH_KEY, JSON.stringify({ email: email, code: code }));
+        showApp(email);
+      } else {
+        errorBox.style.display = 'block';
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem(AUTH_KEY);
+      document.getElementById('appScreen').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'block';
+      document.getElementById('accessCodeInput').value = '';
+    }
+
+    function showApp(userEmail) {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('appScreen').style.display = 'block';
+      const roleTag = (userEmail === ADMIN_EMAIL) ? "👑 Admin: " : "👤 ";
+      document.getElementById('loggedUserBadge').textContent = roleTag + userEmail;
+      
+      if (isLocked()) {
+        applyLockState();
+      } else {
+        initSession();
+      }
+    }
+
+    function parseNum(id) {
+      return parseFloat(document.getElementById(id).value.replace(',', '.')) || 0;
+    }
+
+    function clamp(val, min, max) {
+      return Math.min(Math.max(val, min), max);
+    }
+
+    function initSession() {
+      if (isLocked()) return;
+
+      const startCap = parseNum('startCap');
+      const payout = parseNum('payout');
+      const totalTarget = parseNum('totalTarget');
+      const maxLoss = parseNum('maxLoss');
+
+      const numSessions = clamp(parseInt(document.getElementById('numSessions').value) || 3, 1, 10);
+      const maxClicks = clamp(parseInt(document.getElementById('maxClicks').value) || 6, 1, 10);
+      document.getElementById('numSessions').value = numSessions;
+      document.getElementById('maxClicks').value = maxClicks;
+
+      const sessionGoal = Number((totalTarget / numSessions).toFixed(2));
+
+      state = {
+        startCap,
+        curCap: startCap,
+        payout: payout / 100,
+        totalTarget,
+        maxLoss,
+        numSessions,
+        maxClicks,
+        sessionGoal,
+        currentSession: 1,
+        currentClick: 1,
+        sessionLosses: 0,
+        history: []
+      };
+
+      hideAlert();
+      updateUI();
+    }
+
+    function calculateNextStake() {
+      if (isLocked()) return 0;
+
+      const netPnL = state.curCap - state.startCap;
+      const remGlobalLoss = Math.max(0, state.maxLoss + netPnL);
+      const remGlobalProfit = Math.max(0, state.totalTarget - netPnL);
+
+      if (remGlobalLoss <= 0 || remGlobalProfit <= 0) return 0;
+
+      const neededProfit = Math.min(state.sessionGoal, remGlobalProfit);
+      const idealStake = (state.sessionLosses + neededProfit) / state.payout;
+      const safeStake = Math.min(idealStake, remGlobalLoss, state.curCap);
+      return Math.max(0, Number(safeStake.toFixed(2)));
+    }
+
+    function recordTrade(isWin) {
+      if (isLocked()) return;
+
+      const stake = calculateNextStake();
+      if (stake <= 0) return;
+
+      let change = 0;
+      const sessNum = state.currentSession;
+      const clickNum = state.currentClick;
+
+      if (isWin) {
+        change = Number((stake * state.payout).toFixed(2));
+        state.curCap = Number((state.curCap + change).toFixed(2));
+        state.sessionLosses = 0;
+        
+        state.history.unshift({
+          sess: sessNum,
+          trade: clickNum,
+          stake: stake.toFixed(2),
+          res: `✅ +${change.toFixed(2)}`,
+          cap: state.curCap.toFixed(2)
+        });
+
+        const netPnL = state.curCap - state.startCap;
+        if (netPnL >= state.totalTarget) {
+          updateUI();
+          triggerLock("🏆 FELISITASYON ! Objektif Pwofi Total la atenn !");
+          return;
+        }
+
+        if (state.currentSession < state.numSessions) {
+          state.currentSession++;
+          state.currentClick = 1;
+          showAlert(`✅ Sesyon ${sessNum} reyisi ! Pase nan Sesyon ${state.currentSession}.`, "alert-win");
+        } else {
+          updateUI();
+          triggerLock("🏆 Tout sesyon yo fini ak siksè !");
+          return;
+        }
+      } else {
+        change = -stake;
+        state.curCap = Number((state.curCap - stake).toFixed(2));
+        state.sessionLosses = Number((state.sessionLosses + stake).toFixed(2));
+
+        state.history.unshift({
+          sess: sessNum,
+          trade: clickNum,
+          stake: stake.toFixed(2),
+          res: `❌ -${stake.toFixed(2)}`,
+          cap: state.curCap.toFixed(2)
+        });
+
+        const netPnL = state.curCap - state.startCap;
+        if (Math.abs(netPnL) >= state.maxLoss || state.curCap <= 0) {
+          updateUI();
+          triggerLock("🛑 LIMIT PÈT ATENN ! Pwoteksyon kapital aktive.");
+          return;
+        }
+
+        if (state.currentClick < state.maxClicks) {
+          state.currentClick++;
+          showAlert(`⚠️ Trade ${clickNum} pèdi. Miz pwochen an ajiste pou rekipere.`, "alert-info");
+        } else {
+          if (state.currentSession < state.numSessions) {
+            state.currentSession++;
+            state.currentClick = 1;
+            state.sessionLosses = 0;
+            showAlert(`⚠️ Limit ${state.maxClicks} trade atenn nan Sesyon ${sessNum}. Nou pase nan Sesyon ${state.currentSession}.`, "alert-loss");
+          } else {
+            updateUI();
+            triggerLock("🛑 Dènye sesyon an fini. Pòz obligatwa.");
+            return;
+          }
+        }
+      }
+
+      updateUI();
+    }
+
+    function updateUI() {
+      const stake = calculateNextStake();
+      const netPnL = state.curCap - state.startCap;
+      const remLoss = Math.max(0, state.maxLoss + netPnL);
+      const pct = state.curCap > 0 ? ((stake / state.curCap) * 100).toFixed(2) : "0.00";
+      const potProfit = (stake * state.payout).toFixed(2);
+
+      document.getElementById('sessionBadge').textContent = `Sesyon ${state.currentSession} / ${state.numSessions} • Trade ${state.currentClick} / ${state.maxClicks}`;
+      document.getElementById('nextStake').textContent = stake.toFixed(2);
+      document.getElementById('calcDetail').textContent = `${pct}% kapital • Pwofi nèt si w genyen : +${potProfit}`;
+
+      document.getElementById('curCap').textContent = state.curCap.toFixed(2);
+      const pnlEl = document.getElementById('netPnL');
+      pnlEl.textContent = (netPnL >= 0 ? "+" : "") + netPnL.toFixed(2);
+      pnlEl.style.color = netPnL >= 0 ? "#4ade80" : "#ef4444";
+
+      document.getElementById('sessionGoalText').textContent = state.sessionGoal.toFixed(2);
+      document.getElementById('sessionLossText').textContent = state.sessionLosses.toFixed(2);
+      document.getElementById('remLossText').textContent = remLoss.toFixed(2);
+
