@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
   <title>Kalkilatè Sesyon Trading VIP</title>
   <style>
+    * { box-sizing: border-box; }
     body { font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; padding: 14px; max-width: 480px; margin: auto; }
     h2 { text-align: center; color: #38bdf8; margin: 6px 0 14px; font-size: 19px; }
     h3 { color: #38bdf8; font-size: 15px; margin: 0 0 8px; }
@@ -12,19 +14,20 @@
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .group { margin-bottom: 10px; }
     label { display: block; font-size: 12px; margin-bottom: 4px; color: #cbd5e1; }
-    input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box; font-size: 15px; }
+    input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; font-size: 15px; }
     .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; color: white; margin-top: 4px; }
-    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .btn-start { background: #3b82f6; }
-    .btn-reg { background: #0ea5e9; }
+    .btn:disabled { opacity: .4; cursor: not-allowed; }
+    .btn-start { background: #3b82f6; } .btn-reg { background: #0ea5e9; }
     .btn-win { background: #22c55e; font-size: 17px; padding: 14px; }
     .btn-loss { background: #ef4444; font-size: 17px; padding: 14px; }
     .btn-unlock { background: #475569; font-size: 12px; padding: 8px; margin-top: 8px; }
     .btn-admin { background: transparent; border: 1px solid #475569; color: #94a3b8; font-size: 12px; padding: 8px; margin-top: 10px; }
+    .btn-secondary { background: #475569; font-size: 12px; }
     .next-box { background: #0f172a; border: 2px solid #38bdf8; border-radius: 10px; padding: 12px; text-align: center; margin-bottom: 12px; }
     .badge { display: inline-block; background: #1e3a8a; color: #93c5fd; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; margin-bottom: 6px; }
-    .next-amount { font-size: 34px; font-weight: bold; color: #38bdf8; margin: 4px 0; }
-    .row { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13px; border-bottom: 1px solid #334155; padding-bottom: 4px; }
+    .next-amount { font-size: 34px; font-weight: bold; color: #38bdf8; margin: 4px 0; overflow-wrap: anywhere; }
+    .row { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; font-size: 13px; border-bottom: 1px solid #334155; padding-bottom: 4px; }
+    .row strong { text-align: right; }
     .alert { padding: 12px; border-radius: 8px; text-align: center; font-weight: bold; margin-bottom: 12px; display: none; font-size: 14px; }
     .alert-win { background: #14532d; color: #4ade80; border: 1px solid #22c55e; }
     .alert-loss { background: #7f1d1d; color: #fca5a5; border: 1px solid #ef4444; }
@@ -34,380 +37,508 @@
     .lock-panel { background: #450a0a; border: 1px solid #ef4444; padding: 12px; border-radius: 8px; text-align: center; margin-bottom: 12px; display: none; }
     .timer { font-size: 22px; font-weight: bold; color: #fbbf24; margin: 6px 0; }
     table { width: 100%; margin-top: 8px; border-collapse: collapse; text-align: center; font-size: 12px; }
-    th, td { padding: 6px; border-bottom: 1px solid #334155; }
+    th, td { padding: 6px 3px; border-bottom: 1px solid #334155; }
     th { color: #94a3b8; }
-    #loginScreen { margin-top: 20px; }
-    #appScreen { display: none; }
+    #loginScreen { margin-top: 20px; } #appScreen { display: none; }
     #adminPanel { display: none; background: #0f172a; border: 1px dashed #38bdf8; padding: 12px; border-radius: 8px; margin-top: 10px; }
     .divider { border-top: 1px solid #334155; margin: 16px 0; }
+    .small-note { color: #94a3b8; font-size: 11px; line-height: 1.45; }
+    .history-wrap { overflow-x: auto; }
+    #archiveList { padding-left: 18px; font-size: 12px; color: #cbd5e1; }
   </style>
 </head>
 <body>
-
   <div id="loginScreen" class="card">
     <h2>🔒 Aksè Kalkilatè VIP</h2>
-    <p style="font-size:13px; color:#94a3b8; text-align:center;">Antre kòd aksè ou a oswa enskri ak email ou pou w mande otorizasyon.</p>
-    
-    <div class="group">
-      <label>Email ou (Itilizatè / Admin)</label>
-      <input type="email" id="userEmailInput" placeholder="ekzanp@gmail.com">
-    </div>
-    <div class="group">
-      <label>Kòd Aksè Otorize</label>
-      <input type="text" id="accessCodeInput" placeholder="Antre kòd aksè ou a">
-    </div>
-    <button class="btn btn-start" onclick="checkAccess()">Antre nan Kalkilatè a</button>
-    
-    <div id="loginError" class="error-box">
-      ⛔ ERÈ AKSÈ : Kòd aksè a oswa email la pa valid. Kontakte administratè a pou otorizasyon.
-    </div>
-
+    <p style="font-size:13px;color:#94a3b8;text-align:center;">Antre email ak kòd aksè ou, oswa mande administratè a otorizasyon.</p>
+    <div class="group"><label>Email ou</label><input type="email" id="userEmailInput" placeholder="ekzanp@gmail.com" autocomplete="username"></div>
+    <div class="group"><label>Kòd aksè</label><input type="password" id="accessCodeInput" placeholder="Antre kòd aksè ou" autocomplete="current-password"></div>
+    <button class="btn btn-start" id="loginBtn">Antre nan Kalkilatè a</button>
+    <div id="loginError" class="error-box">⛔ Email oswa kòd aksè a pa kòrèk. Kontakte administratè a.</div>
     <div class="divider"></div>
-
-    <h3>📩 Ou poko gen kòd ? Mande Aksè</h3>
-    <p style="font-size:12px; color:#94a3b8; margin-bottom:8px;">Antre email ou pou w voye yon demand otorizasyon bay administratè a :</p>
-    <div class="group">
-      <input type="email" id="regEmailInput" placeholder="Mete email ou isit la...">
-    </div>
-    <button class="btn btn-reg" onclick="requestAuthorization()">Voye Demand Enskripsyon</button>
+    <h3>📩 Ou poko gen kòd? Mande aksè</h3>
+    <p class="small-note">Antre email ou pou prepare yon demann bay administratè a.</p>
+    <div class="group"><input type="email" id="regEmailInput" placeholder="Mete email ou isit la"></div>
+    <button class="btn btn-reg" id="requestBtn">Voye Demand Enskripsyon</button>
     <div id="regStatus" class="success-box"></div>
-
-    <button class="btn btn-admin" onclick="toggleAdminPanel()">⚙️ Paramèt Otorizasyon (Admin)</button>
+    <button class="btn btn-admin" id="adminToggleBtn">⚙️ Paramèt Otorizasyon (Admin)</button>
     <div id="adminPanel">
       <h3 style="color:#fbbf24;">🛡️ Panèl Otorizasyon Admin</h3>
-      <div class="group">
-        <label>Modpas Admin</label>
-        <input type="password" id="adminPassInput" placeholder="Modpas Admin">
-      </div>
-      <div class="group">
-        <label>Email pou Otorize (Ajoute nan lis lokal)</label>
-        <input type="email" id="approveEmailInput" placeholder="email.itilizate@gmail.com">
-      </div>
-      <div class="group">
-        <label>Kòd Aksè Aktif</label>
-        <input type="text" id="activeCodeDisplay" value="Rayurn@505" readonly style="color:#4ade80; font-weight:bold;">
-      </div>
-      <button class="btn btn-win" style="font-size:13px; padding:10px;" onclick="authorizeUser()">✅ Konfime Otorizasyon Email sa a</button>
-      <div id="adminMsg" style="font-size:12px; margin-top:8px; text-align:center;"></div>
+      <div class="group"><label>Modpas Admin</label><input type="password" id="adminPassInput" placeholder="Modpas Admin"></div>
+      <div class="group"><label>Email pou otorize sou aparèy sa a</label><input type="email" id="approveEmailInput" placeholder="email.itilizate@gmail.com"></div>
+      <button class="btn btn-win" style="font-size:13px;padding:10px;" id="authorizeBtn">✅ Konfime Otorizasyon</button>
+      <div id="adminMsg" style="font-size:12px;margin-top:8px;text-align:center;"></div>
+      <p class="small-note">Lis sa a rete sou navigatè/aparèy sa a sèlman. Li pa senkronize ak lòt aparèy.</p>
     </div>
   </div>
 
   <div id="appScreen">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <span id="loggedUserBadge" style="font-size:11px; color:#94a3b8;"></span>
-      <button onclick="logout()" style="background:none; border:none; color:#ef4444; font-size:12px; cursor:pointer; font-weight:bold;">🚪 Dekonekte</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <span id="loggedUserBadge" style="font-size:11px;color:#94a3b8;overflow-wrap:anywhere;"></span>
+      <button id="logoutBtn" style="background:none;border:none;color:#ef4444;font-size:12px;cursor:pointer;font-weight:bold;">🚪 Dekonekte</button>
     </div>
     <h2>Kalkilatè Sesyon Trading</h2>
-
     <div class="card">
       <div class="grid">
-        <div class="group"><label>Kapital Depa ($ / €)</label><input type="number" id="startCap" value="100" step="0.01"></div>
-        <div class="group"><label>Payout (%)</label><input type="number" id="payout" value="90" step="1"></div>
-        <div class="group"><label>Pwofi Total Sib</label><input type="number" id="totalTarget" value="10" step="0.01"></div>
-        <div class="group"><label>Limit Pèt Maks</label><input type="number" id="maxLoss" value="10" step="0.01"></div>
+        <div class="group"><label>Kapital Depa ($ / €)</label><input type="number" id="startCap" value="100" min="0.01" step="0.01"></div>
+        <div class="group"><label>Payout (%)</label><input type="number" id="payout" value="90" min="0.01" max="1000" step="0.01"></div>
+        <div class="group"><label>Pwofi Total Sib</label><input type="number" id="totalTarget" value="10" min="0.01" step="0.01"></div>
+        <div class="group"><label>Limit Pèt Maks</label><input type="number" id="maxLoss" value="10" min="0.01" step="0.01"></div>
         <div class="group"><label>Kantite Sesyon (1 a 10)</label><input type="number" id="numSessions" value="3" min="1" max="10"></div>
         <div class="group"><label>Trade pa Sesyon (1 a 10)</label><input type="number" id="maxClicks" value="6" min="1" max="10"></div>
       </div>
-      <button class="btn btn-start" id="btnStart" onclick="initSession()">Kòmanse / Rekòmanse</button>
+      <button class="btn btn-start" id="btnStart">Kòmanse / Nouvo Sesyon</button>
+      <p class="small-note">Lè ou kòmanse yon nouvo sesyon, sesyon ki fini an ap antre nan achiv la.</p>
     </div>
 
     <div class="lock-panel" id="lockPanel">
-      <div id="lockReason" style="font-weight:bold; font-size:15px;"></div>
-      <div style="font-size:12px; color:#cbd5e1; margin-top:4px;">Kalkilatè a bloke pou 5 èdtan pou sekirite w :</div>
+      <div id="lockReason" style="font-weight:bold;font-size:15px;"></div>
+      <div style="font-size:12px;color:#cbd5e1;margin-top:4px;">Kalkilatè a bloke pandan 5 èdtan pou sekirite.</div>
       <div class="timer" id="lockTimer">05:00:00</div>
-      <button class="btn btn-unlock" onclick="unlockManual()">🔓 Paramèt : Anile pòz la pou kontinye</button>
+      <button class="btn btn-unlock" id="unlockBtn">🔓 Anile poz la (Admin)</button>
     </div>
 
     <div class="card">
       <div id="statusAlert" class="alert"></div>
-
       <div class="next-box">
         <div class="badge" id="sessionBadge">Sesyon 1 / 3 • Trade 1 / 6</div>
-        <div style="font-size: 12px; color: #94a3b8;">Montan pou w jwe sou pwochen operasyon an</div>
-        <div class="next-amount" id="nextStake">3.70</div>
-        <div style="font-size: 12px; color: #94a3b8;" id="calcDetail">3.70% kapital • Pwofi nèt si w genyen : +3.33</div>
+        <div style="font-size:12px;color:#94a3b8;">Montan pou pwochen operasyon an</div>
+        <div class="next-amount" id="nextStake">0.00</div>
+        <div style="font-size:12px;color:#94a3b8;" id="calcDetail">Kalkil pwochen miz la</div>
       </div>
-
-      <div class="grid" style="margin-bottom: 12px;">
-        <button class="btn btn-win" id="btnWin" onclick="recordTrade(true)">✅ GENYEN (+)</button>
-        <button class="btn btn-loss" id="btnLoss" onclick="recordTrade(false)">❌ PÈDI (-)</button>
+      <div class="grid" style="margin-bottom:12px;">
+        <button class="btn btn-win" id="btnWin">✅ GENYEN (+)</button>
+        <button class="btn btn-loss" id="btnLoss">❌ PÈDI (-)</button>
       </div>
-
-      <div class="row"><span>Kapital Aktyèl :</span><strong id="curCap">100.00</strong></div>
-      <div class="row"><span>Pwofi / Pèt Total :</span><strong id="netPnL">0.00</strong></div>
-      <div class="row"><span>Objektif pou chak Sesyon :</span><strong id="sessionGoalText">3.33</strong></div>
-      <div class="row"><span>Pèt nan Sesyon sa a :</span><strong id="sessionLossText" style="color:#ef4444;">0.00</strong></div>
-      <div class="row"><span>Maj Pèt ki Rete :</span><strong id="remLossText">10.00</strong></div>
-
-      <table>
-        <thead><tr><th>Ses.</th><th>Trade</th><th>Miz</th><th>Rezilta</th><th>Kapital</th></tr></thead>
-        <tbody id="historyBody"></tbody>
-      </table>
+      <div class="row"><span>Kapital Aktyèl:</span><strong id="curCap">100.00</strong></div>
+      <div class="row"><span>Pwofi / Pèt Total:</span><strong id="netPnL">0.00</strong></div>
+      <div class="row"><span>Objektif chak Sesyon:</span><strong id="sessionGoalText">3.33</strong></div>
+      <div class="row"><span>Pèt nan Sesyon sa a:</span><strong id="sessionLossText" style="color:#ef4444;">0.00</strong></div>
+      <div class="row"><span>Maj Pèt ki Rete:</span><strong id="remLossText">10.00</strong></div>
+      <h3 style="margin-top:14px;">Istorik tranzaksyon</h3>
+      <div class="history-wrap">
+        <table>
+          <thead><tr><th>Ses.</th><th>Trade</th><th>Miz</th><th>Rezilta</th><th>Kapital</th></tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h3>📚 Sesyon anvan yo</h3>
+      <div id="archiveEmpty" class="small-note">Pa gen sesyon achive pou kounye a.</div>
+      <ol id="archiveList"></ol>
+      <button class="btn btn-secondary" id="clearArchiveBtn">Efase achiv yo</button>
     </div>
   </div>
-  <script>
-    const MASTER_ACCESS_CODE = 'Rayurn@505';
-    const ADMIN_PASSWORD     = 'ADMIN505';
-    const ADMIN_EMAIL        = 'massiyonreginald80@gmail.com';
 
-    const AUTH_KEY           = 'calc_vip_auth_session';
-    const APPROVED_LIST_KEY  = 'calc_vip_approved_emails';
-    const LOCK_KEY           = 'trading_calc_lock_until';
-    const LOCK_MSG_KEY       = 'trading_calc_lock_msg';
+<script>
+'use strict';
 
-    let lockInterval = null;
-    let state = {};
+/*
+  VÈSYON LOKAL:
+  Done yo sove nan localStorage sou menm navigatè/aparèy la.
+  Pa mete sekrè reyèl nan JavaScript piblik. Pou vrè sekirite ak aksè
+  ant plizyè aparèy, konekte Firebase/yon sèvè otantifikasyon pita.
+*/
+const MASTER_ACCESS_CODE = 'Rayurn@505';
+const ADMIN_PASSWORD = 'ADMIN505';
+const ADMIN_EMAIL = 'massiyonreginald80@gmail.com';
 
-    window.onload = function() {
-      const savedSession = localStorage.getItem(AUTH_KEY);
-      if (savedSession) {
-        const data = JSON.parse(savedSession);
-        if (data.email === ADMIN_EMAIL || data.code === MASTER_ACCESS_CODE) {
-          showApp(data.email);
-        }
-      }
-    };
+const AUTH_KEY = 'calc_vip_auth_session';
+const APPROVED_LIST_KEY = 'calc_vip_approved_emails';
+const STATE_KEY = 'calc_vip_saved_state';
+const ARCHIVE_KEY = 'calc_vip_session_archive';
+const LOCK_KEY = 'calc_vip_lock_until';
+const LOCK_MSG_KEY = 'calc_vip_lock_reason';
+const LOCK_DURATION = 5 * 60 * 60 * 1000;
 
-    function requestAuthorization() {
-      const email = document.getElementById('regEmailInput').value.trim();
-      const statusBox = document.getElementById('regStatus');
-      
-      if (!email || !email.includes('@')) {
-        alert("Tanpri antre yon adrès email ki valid.");
-        return;
-      }
+let state = null;
+let lockInterval = null;
 
-      const subject = encodeURIComponent("Demand Otorizasyon Kalkilatè VIP - " + email);
-      const body = encodeURIComponent("Bonjou Admin,\n\nMwen ta renmen jwenn otorizasyon ak kòd aksè pou m itilize Kalkilatè VIP a.\n\nEmail mwen : " + email + "\n\nMèsi.");
-      
-      statusBox.style.display = 'block';
-      statusBox.innerHTML = `✅ Demand pou <b>${email}</b> pare !<br>Si aplikasyon email ou a pa louvri otomatikman, <a href="mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}" style="color:#38bdf8;">klike isit la pou voye l</a>.`;
-      
-      window.location.href = `mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`;
+const $ = id => document.getElementById(id);
+const money = n => Number(n || 0).toFixed(2);
+
+function readJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (error) {
+    console.error('Done lokal pa lizib:', key, error);
+    return fallback;
+  }
+}
+function saveState() {
+  if (!state) return;
+  try {
+    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+  } catch (error) {
+    alert('Navigatè a pa kapab sove done yo. Verifye espas depo a.');
+  }
+}
+function validEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+function parseNum(id) {
+  return Number($(id).value);
+}
+function getSettings() {
+  return {
+    startCap: parseNum('startCap'),
+    payout: parseNum('payout'),
+    totalTarget: parseNum('totalTarget'),
+    maxLoss: parseNum('maxLoss'),
+    numSessions: parseNum('numSessions'),
+    maxClicks: parseNum('maxClicks')
+  };
+}
+function settingsAreValid(s) {
+  return Number.isFinite(s.startCap) && s.startCap > 0 &&
+    Number.isFinite(s.payout) && s.payout > 0 && s.payout <= 1000 &&
+    Number.isFinite(s.totalTarget) && s.totalTarget > 0 &&
+    Number.isFinite(s.maxLoss) && s.maxLoss > 0 &&
+    Number.isInteger(s.numSessions) && s.numSessions >= 1 && s.numSessions <= 10 &&
+    Number.isInteger(s.maxClicks) && s.maxClicks >= 1 && s.maxClicks <= 10;
+}
+
+function requestAuthorization() {
+  const email = $('regEmailInput').value.trim().toLowerCase();
+  const status = $('regStatus');
+  status.style.display = 'block';
+  if (!validEmail(email)) {
+    status.textContent = 'Tanpri antre yon email ki valid.';
+    status.style.background = '#450a0a';
+    status.style.color = '#fca5a5';
+    return;
+  }
+  const subject = encodeURIComponent('Demann aksè Kalkilatè VIP');
+  const body = encodeURIComponent('Bonjou, mwen ta renmen mande aksè.\nEmail mwen: ' + email);
+  status.textContent = 'N ap louvri aplikasyon email ou pou voye demann lan.';
+  status.style.background = '';
+  status.style.color = '';
+  window.location.href = `mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`;
+}
+
+function toggleAdminPanel() {
+  $('adminPanel').style.display = $('adminPanel').style.display === 'block' ? 'none' : 'block';
+}
+function authorizeUser() {
+  const pass = $('adminPassInput').value;
+  const email = $('approveEmailInput').value.trim().toLowerCase();
+  const msg = $('adminMsg');
+  if (pass !== ADMIN_PASSWORD) {
+    msg.textContent = 'Modpas administratè a pa kòrèk.';
+    msg.style.color = '#ef4444';
+    return;
+  }
+  if (!validEmail(email)) {
+    msg.textContent = 'Tanpri antre yon email ki valid.';
+    msg.style.color = '#ef4444';
+    return;
+  }
+  const approved = readJSON(APPROVED_LIST_KEY, []);
+  if (!approved.includes(email)) approved.push(email);
+  localStorage.setItem(APPROVED_LIST_KEY, JSON.stringify(approved));
+  msg.textContent = 'Email sa a otorize sou aparèy sa a.';
+  msg.style.color = '#4ade80';
+  $('approveEmailInput').value = '';
+}
+function checkAccess() {
+  const email = $('userEmailInput').value.trim().toLowerCase();
+  const code = $('accessCodeInput').value;
+  const approved = readJSON(APPROVED_LIST_KEY, []);
+  const adminOK = email === ADMIN_EMAIL.toLowerCase() && code === ADMIN_PASSWORD;
+  const userOK = approved.includes(email) && code === MASTER_ACCESS_CODE;
+  if (!validEmail(email) || !(adminOK || userOK)) {
+    $('loginError').style.display = 'block';
+    return;
+  }
+  $('loginError').style.display = 'none';
+  localStorage.setItem(AUTH_KEY, email);
+  showApp(email);
+}
+function logout() {
+  localStorage.removeItem(AUTH_KEY);
+  $('appScreen').style.display = 'none';
+  $('loginScreen').style.display = 'block';
+  $('accessCodeInput').value = '';
+}
+function showApp(email) {
+  $('loginScreen').style.display = 'none';
+  $('appScreen').style.display = 'block';
+  $('loggedUserBadge').textContent = 'Konekte: ' + email;
+  const saved = readJSON(STATE_KEY, null);
+  if (saved && validateSavedState(saved)) {
+    state = saved;
+    fillSettings(saved);
+  } else {
+    state = null;
+    if (saved) localStorage.removeItem(STATE_KEY);
+    initSession(true);
+  }
+  renderArchive();
+  applyLockState();
+  updateUI();
+}
+function validateSavedState(s) {
+  return s && typeof s === 'object' &&
+    Number.isFinite(Number(s.startCap)) && Number.isFinite(Number(s.balance)) &&
+    Number.isFinite(Number(s.payout)) && Number.isFinite(Number(s.totalTarget)) &&
+    Number.isFinite(Number(s.maxLoss)) && Number.isInteger(Number(s.numSessions)) &&
+    Number.isInteger(Number(s.maxClicks)) && Number.isInteger(Number(s.currentSession)) &&
+    Number.isInteger(Number(s.tradesThisSession)) && Array.isArray(s.history);
+}
+function fillSettings(s) {
+  $('startCap').value = s.startCap;
+  $('payout').value = s.payout;
+  $('totalTarget').value = s.totalTarget;
+  $('maxLoss').value = s.maxLoss;
+  $('numSessions').value = s.numSessions;
+  $('maxClicks').value = s.maxClicks;
+}
+function initSession(firstStart = false) {
+  const settings = getSettings();
+  if (!settingsAreValid(settings)) {
+    alert('Verifye paramèt yo: kapital, sib, limit pèt ak kantite sesyon/trade yo.');
+    return;
+  }
+  if (!firstStart && state && !confirm('Kòmanse yon nouvo sesyon? Sesyon aktyèl la ap antre nan achiv la.')) return;
+
+  if (!firstStart && state && state.history.length) archiveCurrentSession();
+
+  state = {
+    ...settings,
+    balance: settings.startCap,
+    currentSession: 1,
+    tradesThisSession: 0,
+    sessionStartBalance: settings.startCap,
+    history: [],
+    finished: false,
+    createdAt: new Date().toISOString()
+  };
+  localStorage.removeItem(LOCK_KEY);
+  localStorage.removeItem(LOCK_MSG_KEY);
+  saveState();
+  applyLockState();
+  updateUI();
+  renderArchive();
+}
+function archiveCurrentSession() {
+  const archives = readJSON(ARCHIVE_KEY, []);
+  archives.unshift({
+    createdAt: state.createdAt || new Date().toISOString(),
+    endedAt: new Date().toISOString(),
+    startCap: state.startCap,
+    finalBalance: state.balance,
+    pnl: state.balance - state.startCap,
+    history: state.history || [],
+    finished: !!state.finished
+  });
+  localStorage.setItem(ARCHIVE_KEY, JSON.stringify(archives.slice(0, 100)));
+}
+function calculateNextStake() {
+  if (!state || state.finished || isLocked()) return 0;
+  const sessionTarget = state.totalTarget / state.numSessions;
+  const sessionProfit = state.balance - state.sessionStartBalance;
+  const remainingProfit = Math.max(0, sessionTarget - sessionProfit);
+  const remainingLoss = Math.max(0, state.maxLoss - Math.max(0, state.startCap - state.balance));
+  if (remainingProfit <= 0 || remainingLoss <= 0 || state.balance <= 0) return 0;
+  const stakeNeeded = remainingProfit / (state.payout / 100);
+  return Math.max(0, Math.min(stakeNeeded, state.balance, remainingLoss));
+}
+function recordTrade(won) {
+  if (!state || state.finished || isLocked()) return;
+  const stake = calculateNextStake();
+  if (!(stake > 0)) {
+    updateUI();
+    return;
+  }
+  const before = state.balance;
+  const pnl = won ? stake * (state.payout / 100) : -stake;
+  state.balance = Math.max(0, state.balance + pnl);
+  state.tradesThisSession += 1;
+  state.history.push({
+    session: state.currentSession,
+    trade: state.tradesThisSession,
+    stake,
+    result: won ? 'GENYEN' : 'PÈDI',
+    pnl,
+    balance: state.balance,
+    time: new Date().toISOString()
+  });
+
+  const totalDrawdown = Math.max(0, state.startCap - state.balance);
+  const sessionProfit = state.balance - state.sessionStartBalance;
+  const sessionTarget = state.totalTarget / state.numSessions;
+
+  if (totalDrawdown >= state.maxLoss - 0.0000001) {
+    triggerLock('Limit pèt maksimòm lan rive.');
+  } else if (sessionProfit >= sessionTarget - 0.0000001 ||
+             state.tradesThisSession >= state.maxClicks) {
+    if (state.currentSession >= state.numSessions) {
+      state.finished = true;
+    } else {
+      state.currentSession += 1;
+      state.tradesThisSession = 0;
+      state.sessionStartBalance = state.balance;
     }
+  }
+  saveState();
+  updateUI();
+}
+function showAlert(message, className) {
+  const box = $('statusAlert');
+  box.textContent = message;
+  box.className = 'alert ' + className;
+  box.style.display = 'block';
+}
+function hideAlert() {
+  $('statusAlert').style.display = 'none';
+}
+function updateUI() {
+  if (!state) return;
+  const sessionGoal = state.totalTarget / state.numSessions;
+  const sessionPnL = state.balance - state.sessionStartBalance;
+  const totalPnL = state.balance - state.startCap;
+  const totalLoss = Math.max(0, -totalPnL);
+  const remainingLoss = Math.max(0, state.maxLoss - totalLoss);
+  const nextStake = calculateNextStake();
 
-    function toggleAdminPanel() {
-      const panel = document.getElementById('adminPanel');
-      panel.style.display = (panel.style.display === 'block') ? 'none' : 'block';
+  $('curCap').textContent = money(state.balance);
+  $('netPnL').textContent = (totalPnL >= 0 ? '+' : '') + money(totalPnL);
+  $('netPnL').style.color = totalPnL >= 0 ? '#4ade80' : '#fca5a5';
+  $('sessionGoalText').textContent = money(sessionGoal);
+  $('sessionLossText').textContent = money(Math.max(0, -sessionPnL));
+  $('remLossText').textContent = money(remainingLoss);
+  $('nextStake').textContent = money(nextStake);
+  $('sessionBadge').textContent = `Sesyon ${Math.min(state.currentSession, state.numSessions)} / ${state.numSessions} • Trade ${Math.min(state.tradesThisSession + 1, state.maxClicks)} / ${state.maxClicks}`;
+  $('calcDetail').textContent = `${money(state.payout)}% payout • Pwofi nèt si w genyen: +${money(nextStake * state.payout / 100)}`;
+
+  const disabled = state.finished || isLocked() || nextStake <= 0;
+  $('btnWin').disabled = disabled;
+  $('btnLoss').disabled = disabled;
+
+  if (state.finished) showAlert('Felisitasyon! Tout sesyon planifye yo fini.', 'alert-win');
+  else if (isLocked()) showAlert('Kalkilatè a an poz pou sekirite.', 'alert-info');
+  else if (nextStake <= 0) showAlert('Pa gen montan disponib pou pwochen trade la.', 'alert-loss');
+  else hideAlert();
+
+  const body = $('historyBody');
+  body.innerHTML = '';
+  [...state.history].reverse().forEach(item => {
+    const tr = document.createElement('tr');
+    const values = [
+      item.session,
+      item.trade,
+      money(item.stake),
+      item.result,
+      money(item.balance)
+    ];
+    values.forEach(value => {
+      const td = document.createElement('td');
+      td.textContent = value;
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+  saveState();
+}
+function triggerLock(reason) {
+  localStorage.setItem(LOCK_KEY, String(Date.now() + LOCK_DURATION));
+  localStorage.setItem(LOCK_MSG_KEY, reason);
+  applyLockState();
+}
+function isLocked() {
+  const until = Number(localStorage.getItem(LOCK_KEY) || 0);
+  if (!until || Date.now() >= until) {
+    localStorage.removeItem(LOCK_KEY);
+    localStorage.removeItem(LOCK_MSG_KEY);
+    return false;
+  }
+  return true;
+}
+function applyLockState() {
+  const panel = $('lockPanel');
+  if (isLocked()) {
+    panel.style.display = 'block';
+    $('lockReason').textContent = localStorage.getItem(LOCK_MSG_KEY) || 'Poz sekirite aktive.';
+    if (lockInterval) clearInterval(lockInterval);
+    lockInterval = setInterval(updateLockTimer, 1000);
+    updateLockTimer();
+  } else {
+    panel.style.display = 'none';
+    if (lockInterval) {
+      clearInterval(lockInterval);
+      lockInterval = null;
     }
+  }
+}
+function updateLockTimer() {
+  const remaining = Number(localStorage.getItem(LOCK_KEY) || 0) - Date.now();
+  if (remaining <= 0) {
+    if (lockInterval) clearInterval(lockInterval);
+    lockInterval = null;
+    applyLockState();
+    updateUI();
+    return;
+  }
+  const seconds = Math.floor(remaining / 1000);
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const secs = seconds % 60;
+  $('lockTimer').textContent = [hours, minutes, secs].map(n => String(n).padStart(2, '0')).join(':');
+}
+function unlockManual() {
+  const pass = prompt('Antre modpas administratè a pou anile poz la:');
+  if (pass !== ADMIN_PASSWORD) {
+    alert('Modpas la pa kòrèk.');
+    return;
+  }
+  localStorage.removeItem(LOCK_KEY);
+  localStorage.removeItem(LOCK_MSG_KEY);
+  applyLockState();
+  updateUI();
+}
+function renderArchive() {
+  const archives = readJSON(ARCHIVE_KEY, []);
+  const list = $('archiveList');
+  list.innerHTML = '';
+  $('archiveEmpty').style.display = archives.length ? 'none' : 'block';
+  archives.forEach((item, index) => {
+    const li = document.createElement('li');
+    const date = item.createdAt ? new Date(item.createdAt).toLocaleString() : 'Dat enkoni';
+    li.textContent = `${date} — Kapital final: ${money(item.finalBalance)} — P/L: ${money(item.pnl)} — ${item.history.length} trade`;
+    list.appendChild(li);
+  });
+}
+function clearArchive() {
+  if (!confirm('Èske ou sèten ou vle efase tout sesyon ki nan achiv la? Aksyon sa a pa ka defèt.')) return;
+  localStorage.removeItem(ARCHIVE_KEY);
+  renderArchive();
+}
 
-    function authorizeUser() {
-      const pass = document.getElementById('adminPassInput').value;
-      const emailToApprove = document.getElementById('approveEmailInput').value.trim().toLowerCase();
-      const msg = document.getElementById('adminMsg');
+$('loginBtn').addEventListener('click', checkAccess);
+$('requestBtn').addEventListener('click', requestAuthorization);
+$('adminToggleBtn').addEventListener('click', toggleAdminPanel);
+$('authorizeBtn').addEventListener('click', authorizeUser);
+$('logoutBtn').addEventListener('click', logout);
+$('btnStart').addEventListener('click', () => initSession(false));
+$('btnWin').addEventListener('click', () => recordTrade(true));
+$('btnLoss').addEventListener('click', () => recordTrade(false));
+$('unlockBtn').addEventListener('click', unlockManual);
+$('clearArchiveBtn').addEventListener('click', clearArchive);
 
-      if (pass !== ADMIN_PASSWORD) {
-        msg.style.color = '#ef4444';
-        msg.textContent = "❌ Modpas Admin pa kòrèk.";
-        return;
-      }
-      if (!emailToApprove || !emailToApprove.includes('@')) {
-        msg.style.color = '#ef4444';
-        msg.textContent = "❌ Antre yon email valid pou otorize.";
-        return;
-      }
+$('accessCodeInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') checkAccess();
+});
 
-      let approved = JSON.parse(localStorage.getItem(APPROVED_LIST_KEY) || '[]');
-      if (!approved.includes(emailToApprove)) {
-        approved.push(emailToApprove);
-        localStorage.setItem(APPROVED_LIST_KEY, JSON.stringify(approved));
-      }
-
-      msg.style.color = '#4ade80';
-      msg.innerHTML = `✅ Email <b>${emailToApprove}</b> otorize! Voye kòd <b>${MASTER_ACCESS_CODE}</b> ba li.`;
-      document.getElementById('approveEmailInput').value = '';
-    }
-
-    function checkAccess() {
-      const email = document.getElementById('userEmailInput').value.trim().toLowerCase();
-      const code = document.getElementById('accessCodeInput').value.trim();
-      const errorBox = document.getElementById('loginError');
-
-      const isAdmin = (email === ADMIN_EMAIL);
-      const isValidUser = (email.includes('@') && code === MASTER_ACCESS_CODE);
-
-      if (isAdmin || isValidUser) {
-        errorBox.style.display = 'none';
-        localStorage.setItem(AUTH_KEY, JSON.stringify({ email: email, code: code }));
-        showApp(email);
-      } else {
-        errorBox.style.display = 'block';
-      }
-    }
-
-    function logout() {
-      localStorage.removeItem(AUTH_KEY);
-      document.getElementById('appScreen').style.display = 'none';
-      document.getElementById('loginScreen').style.display = 'block';
-      document.getElementById('accessCodeInput').value = '';
-    }
-
-    function showApp(userEmail) {
-      document.getElementById('loginScreen').style.display = 'none';
-      document.getElementById('appScreen').style.display = 'block';
-      const roleTag = (userEmail === ADMIN_EMAIL) ? "👑 Admin: " : "👤 ";
-      document.getElementById('loggedUserBadge').textContent = roleTag + userEmail;
-      
-      if (isLocked()) {
-        applyLockState();
-      } else {
-        initSession();
-      }
-    }
-
-    function parseNum(id) {
-      return parseFloat(document.getElementById(id).value.replace(',', '.')) || 0;
-    }
-
-    function clamp(val, min, max) {
-      return Math.min(Math.max(val, min), max);
-    }
-
-    function initSession() {
-      if (isLocked()) return;
-
-      const startCap = parseNum('startCap');
-      const payout = parseNum('payout');
-      const totalTarget = parseNum('totalTarget');
-      const maxLoss = parseNum('maxLoss');
-
-      const numSessions = clamp(parseInt(document.getElementById('numSessions').value) || 3, 1, 10);
-      const maxClicks = clamp(parseInt(document.getElementById('maxClicks').value) || 6, 1, 10);
-      document.getElementById('numSessions').value = numSessions;
-      document.getElementById('maxClicks').value = maxClicks;
-
-      const sessionGoal = Number((totalTarget / numSessions).toFixed(2));
-
-      state = {
-        startCap,
-        curCap: startCap,
-        payout: payout / 100,
-        totalTarget,
-        maxLoss,
-        numSessions,
-        maxClicks,
-        sessionGoal,
-        currentSession: 1,
-        currentClick: 1,
-        sessionLosses: 0,
-        history: []
-      };
-
-      hideAlert();
-      updateUI();
-    }
-
-    function calculateNextStake() {
-      if (isLocked()) return 0;
-
-      const netPnL = state.curCap - state.startCap;
-      const remGlobalLoss = Math.max(0, state.maxLoss + netPnL);
-      const remGlobalProfit = Math.max(0, state.totalTarget - netPnL);
-
-      if (remGlobalLoss <= 0 || remGlobalProfit <= 0) return 0;
-
-      const neededProfit = Math.min(state.sessionGoal, remGlobalProfit);
-      const idealStake = (state.sessionLosses + neededProfit) / state.payout;
-      const safeStake = Math.min(idealStake, remGlobalLoss, state.curCap);
-      return Math.max(0, Number(safeStake.toFixed(2)));
-    }
-
-    function recordTrade(isWin) {
-      if (isLocked()) return;
-
-      const stake = calculateNextStake();
-      if (stake <= 0) return;
-
-      let change = 0;
-      const sessNum = state.currentSession;
-      const clickNum = state.currentClick;
-
-      if (isWin) {
-        change = Number((stake * state.payout).toFixed(2));
-        state.curCap = Number((state.curCap + change).toFixed(2));
-        state.sessionLosses = 0;
-        
-        state.history.unshift({
-          sess: sessNum,
-          trade: clickNum,
-          stake: stake.toFixed(2),
-          res: `✅ +${change.toFixed(2)}`,
-          cap: state.curCap.toFixed(2)
-        });
-
-        const netPnL = state.curCap - state.startCap;
-        if (netPnL >= state.totalTarget) {
-          updateUI();
-          triggerLock("🏆 FELISITASYON ! Objektif Pwofi Total la atenn !");
-          return;
-        }
-
-        if (state.currentSession < state.numSessions) {
-          state.currentSession++;
-          state.currentClick = 1;
-          showAlert(`✅ Sesyon ${sessNum} reyisi ! Pase nan Sesyon ${state.currentSession}.`, "alert-win");
-        } else {
-          updateUI();
-          triggerLock("🏆 Tout sesyon yo fini ak siksè !");
-          return;
-        }
-      } else {
-        change = -stake;
-        state.curCap = Number((state.curCap - stake).toFixed(2));
-        state.sessionLosses = Number((state.sessionLosses + stake).toFixed(2));
-
-        state.history.unshift({
-          sess: sessNum,
-          trade: clickNum,
-          stake: stake.toFixed(2),
-          res: `❌ -${stake.toFixed(2)}`,
-          cap: state.curCap.toFixed(2)
-        });
-
-        const netPnL = state.curCap - state.startCap;
-        if (Math.abs(netPnL) >= state.maxLoss || state.curCap <= 0) {
-          updateUI();
-          triggerLock("🛑 LIMIT PÈT ATENN ! Pwoteksyon kapital aktive.");
-          return;
-        }
-
-        if (state.currentClick < state.maxClicks) {
-          state.currentClick++;
-          showAlert(`⚠️ Trade ${clickNum} pèdi. Miz pwochen an ajiste pou rekipere.`, "alert-info");
-        } else {
-          if (state.currentSession < state.numSessions) {
-            state.currentSession++;
-            state.currentClick = 1;
-            state.sessionLosses = 0;
-            showAlert(`⚠️ Limit ${state.maxClicks} trade atenn nan Sesyon ${sessNum}. Nou pase nan Sesyon ${state.currentSession}.`, "alert-loss");
-          } else {
-            updateUI();
-            triggerLock("🛑 Dènye sesyon an fini. Pòz obligatwa.");
-            return;
-          }
-        }
-      }
-
-      updateUI();
-    }
-
-    function updateUI() {
-      const stake = calculateNextStake();
-      const netPnL = state.curCap - state.startCap;
-      const remLoss = Math.max(0, state.maxLoss + netPnL);
-      const pct = state.curCap > 0 ? ((stake / state.curCap) * 100).toFixed(2) : "0.00";
-      const potProfit = (stake * state.payout).toFixed(2);
-
-      document.getElementById('sessionBadge').textContent = `Sesyon ${state.currentSession} / ${state.numSessions} • Trade ${state.currentClick} / ${state.maxClicks}`;
-      document.getElementById('nextStake').textContent = stake.toFixed(2);
-      document.getElementById('calcDetail').textContent = `${pct}% kapital • Pwofi nèt si w genyen : +${potProfit}`;
-
-      document.getElementById('curCap').textContent = state.curCap.toFixed(2);
-      const pnlEl = document.getElementById('netPnL');
-      pnlEl.textContent = (netPnL >= 0 ? "+" : "") + netPnL.toFixed(2);
-      pnlEl.style.color = netPnL >= 0 ? "#4ade80" : "#ef4444";
-
-      document.getElementById('sessionGoalText').textContent = state.sessionGoal.toFixed(2);
-      document.getElementById('sessionLossText').textContent = state.sessionLosses.toFixed(2);
-      document.getElementById('remLossText').textContent = remLoss.toFixed(2);
-
+window.addEventListener('load', () => {
+  const email = localStorage.getItem(AUTH_KEY);
+  if (email && validEmail(email)) showApp(email);
+});
+window.addEventListener('pagehide', saveState);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') saveState();
+});
+</script>
+</body>
+</html>
