@@ -1,57 +1,92 @@
-function calculateSession({
-  balance,
-  payoutPercent,
-  firstStake,
-  tradesLimit,
-  winsNeeded,
-  targetWinProfit,
-  multiplier = 2.1 // egzanp faktè rekiperasyon pou ~92% payout
-}) {
-  const payout = payoutPercent / 100;
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkilatè Trading</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; padding: 20px; max-width: 480px; margin: auto; }
+    h2 { text-align: center; color: #38bdf8; }
+    .group { margin-bottom: 12px; }
+    label { display: block; font-size: 14px; margin-bottom: 4px; color: #cbd5e1; }
+    input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: white; box-sizing: border-box; font-size: 16px; }
+    button { width: 100%; padding: 12px; background: #22c55e; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    .result { margin-top: 20px; background: #1e293b; padding: 15px; border-radius: 8px; border: 1px solid #334155; }
+    .row { display: flex; justify-content: space-between; margin-bottom: 8px; border-bottom: 1px solid #334155; padding-bottom: 4px; }
+    table { width: 100%; margin-top: 10px; border-collapse: collapse; text-align: center; }
+    th, td { padding: 8px; border: 1px solid #334155; }
+    th { background: #0f172a; color: #38bdf8; }
+  </style>
+</head>
+<body>
 
-  // Pwofi si ou genyen dirèkteman ak firstStake
-  const firstTradeProfit = Number((firstStake * payout).toFixed(2));
+  <h2>Kalkilatè Sesyon Trading</h2>
 
-  // Pwofi nèt sib (si w bay targetWinProfit, li itilize l; sinon li estime)
-  const netProfit = targetWinProfit !== undefined
-    ? Number(targetWinProfit.toFixed(2))
-    : Number((firstTradeProfit * winsNeeded).toFixed(2));
+  <div class="group"><label>Balans ($)</label><input type="number" id="balance" value="24009.04" step="0.01"></div>
+  <div class="group"><label>Payout (%)</label><input type="number" id="payoutPercent" value="92"></div>
+  <div class="group"><label>Premye Miz ($)</label><input type="number" id="firstStake" value="306.58" step="0.01"></div>
+  <div class="group"><label>Limit Trades</label><input type="number" id="tradesLimit" value="9"></div>
+  <div class="group"><label>Viktwa Nesesè</label><input type="number" id="winsNeeded" value="2"></div>
+  <div class="group"><label>Pwofi Sib ($ - opsyonèl)</label><input type="number" id="targetWinProfit" value="349.75" step="0.01"></div>
+  <div class="group"><label>Miltiplikatè</label><input type="number" id="multiplier" value="2.1" step="0.1"></div>
 
-  const finalCapital = Number((balance + netProfit).toFixed(2));
-  const accountGainPercent = Number(((netProfit / balance) * 100).toFixed(2));
-  const tradeLossLimit = Math.max(0, tradesLimit - winsNeeded);
+  <button onclick="runCalc()">Kalkile</button>
 
-  // Egzanp sekans mise pou 3 premye tantativ
-  const stakeSequence = [];
-  let currentStake = firstStake;
-  for (let i = 1; i <= Math.min(tradesLimit, 5); i++) {
-    stakeSequence.push({
-      attempt: i,
-      stake: Number(currentStake.toFixed(2)),
-      potentialWin: Number((currentStake * payout).toFixed(2))
-    });
-    currentStake = currentStake * multiplier;
-  }
+  <div class="result" id="output"></div>
 
-  return {
-    firstStake: Number(firstStake.toFixed(2)),
-    firstTradeProfit,
-    winProfit: netProfit,
-    finalCapital,
-    accountGainPercent: `+${accountGainPercent}%`,
-    tradeLossLimit,
-    stakeSequence
-  };
-}
+  <script>
+    function calculateSession({ balance, payoutPercent, firstStake, tradesLimit, winsNeeded, targetWinProfit, multiplier = 2.1 }) {
+      const payout = payoutPercent / 100;
+      const firstTradeProfit = Number((firstStake * payout).toFixed(2));
+      const netProfit = (targetWinProfit !== undefined && !isNaN(targetWinProfit))
+        ? Number(targetWinProfit.toFixed(2))
+        : Number((firstTradeProfit * winsNeeded).toFixed(2));
+      const finalCapital = Number((balance + netProfit).toFixed(2));
+      const accountGainPercent = Number(((netProfit / balance) * 100).toFixed(2));
+      const tradeLossLimit = Math.max(0, tradesLimit - winsNeeded);
 
-// Egzanp ak valè ki sanble ak imaj la:
-const result = calculateSession({
-  balance: 24009.04,
-  payoutPercent: 92,
-  firstStake: 306.58,
-  tradesLimit: 9,
-  winsNeeded: 2,
-  targetWinProfit: 349.75
-});
+      const stakeSequence = [];
+      let currentStake = firstStake;
+      for (let i = 1; i <= Math.min(tradesLimit, 5); i++) {
+        stakeSequence.push({
+          attempt: i,
+          stake: Number(currentStake.toFixed(2)),
+          potentialWin: Number((currentStake * payout).toFixed(2))
+        });
+        currentStake = currentStake * multiplier;
+      }
 
-console.log(result);
+      return { firstStake: Number(firstStake.toFixed(2)), firstTradeProfit, winProfit: netProfit, finalCapital, accountGainPercent: `+${accountGainPercent}%`, tradeLossLimit, stakeSequence };
+    }
+
+    function runCalc() {
+      const data = {
+        balance: parseFloat(document.getElementById('balance').value),
+        payoutPercent: parseFloat(document.getElementById('payoutPercent').value),
+        firstStake: parseFloat(document.getElementById('firstStake').value),
+        tradesLimit: parseInt(document.getElementById('tradesLimit').value),
+        winsNeeded: parseInt(document.getElementById('winsNeeded').value),
+        targetWinProfit: parseFloat(document.getElementById('targetWinProfit').value),
+        multiplier: parseFloat(document.getElementById('multiplier').value) || 2.1
+      };
+
+      const res = calculateSession(data);
+      let rows = res.stakeSequence.map(s => `<tr><td>#${s.attempt}</td><td>$${s.stake}</td><td>$${s.potentialWin}</td></tr>`).join('');
+
+      document.getElementById('output').innerHTML = `
+        <div class="row"><span>Pwofi 1er Trade:</span><strong>$${res.firstTradeProfit}</strong></div>
+        <div class="row"><span>Pwofi Nèt Sib:</span><strong>$${res.winProfit}</strong></div>
+        <div class="row"><span>Kapital Final:</span><strong>$${res.finalCapital}</strong></div>
+        <div class="row"><span>Pwogrè Kont:</span><strong style="color:#22c55e">${res.accountGainPercent}</strong></div>
+        <div class="row"><span>Limit Pèt (Trades):</span><strong>${res.tradeLossLimit}</strong></div>
+        <table>
+          <thead><tr><th>Tantativ</th><th>Miz</th><th>Pwofi Posib</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    runCalc();
+  </script>
+</body>
+</html>
