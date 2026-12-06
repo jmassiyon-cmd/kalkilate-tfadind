@@ -1,0 +1,57 @@
+function calculateSession({
+  balance,
+  payoutPercent,
+  firstStake,
+  tradesLimit,
+  winsNeeded,
+  targetWinProfit,
+  multiplier = 2.1 // egzanp faktè rekiperasyon pou ~92% payout
+}) {
+  const payout = payoutPercent / 100;
+
+  // Pwofi si ou genyen dirèkteman ak firstStake
+  const firstTradeProfit = Number((firstStake * payout).toFixed(2));
+
+  // Pwofi nèt sib (si w bay targetWinProfit, li itilize l; sinon li estime)
+  const netProfit = targetWinProfit !== undefined
+    ? Number(targetWinProfit.toFixed(2))
+    : Number((firstTradeProfit * winsNeeded).toFixed(2));
+
+  const finalCapital = Number((balance + netProfit).toFixed(2));
+  const accountGainPercent = Number(((netProfit / balance) * 100).toFixed(2));
+  const tradeLossLimit = Math.max(0, tradesLimit - winsNeeded);
+
+  // Egzanp sekans mise pou 3 premye tantativ
+  const stakeSequence = [];
+  let currentStake = firstStake;
+  for (let i = 1; i <= Math.min(tradesLimit, 5); i++) {
+    stakeSequence.push({
+      attempt: i,
+      stake: Number(currentStake.toFixed(2)),
+      potentialWin: Number((currentStake * payout).toFixed(2))
+    });
+    currentStake = currentStake * multiplier;
+  }
+
+  return {
+    firstStake: Number(firstStake.toFixed(2)),
+    firstTradeProfit,
+    winProfit: netProfit,
+    finalCapital,
+    accountGainPercent: `+${accountGainPercent}%`,
+    tradeLossLimit,
+    stakeSequence
+  };
+}
+
+// Egzanp ak valè ki sanble ak imaj la:
+const result = calculateSession({
+  balance: 24009.04,
+  payoutPercent: 92,
+  firstStake: 306.58,
+  tradesLimit: 9,
+  winsNeeded: 2,
+  targetWinProfit: 349.75
+});
+
+console.log(result);
