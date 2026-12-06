@@ -1,544 +1,197 @@
 <!DOCTYPE html>
 <html lang="ht">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0f172a">
-  <title>Kalkilatè Sesyon Trading VIP</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; padding: 14px; max-width: 480px; margin: auto; }
-    h2 { text-align: center; color: #38bdf8; margin: 6px 0 14px; font-size: 19px; }
-    h3 { color: #38bdf8; font-size: 15px; margin: 0 0 8px; }
-    .card { background: #1e293b; padding: 14px; border-radius: 10px; border: 1px solid #334155; margin-bottom: 12px; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .group { margin-bottom: 10px; }
-    label { display: block; font-size: 12px; margin-bottom: 4px; color: #cbd5e1; }
-    input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: white; font-size: 15px; }
-    .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; color: white; margin-top: 4px; }
-    .btn:disabled { opacity: .4; cursor: not-allowed; }
-    .btn-start { background: #3b82f6; } .btn-reg { background: #0ea5e9; }
-    .btn-win { background: #22c55e; font-size: 17px; padding: 14px; }
-    .btn-loss { background: #ef4444; font-size: 17px; padding: 14px; }
-    .btn-unlock { background: #475569; font-size: 12px; padding: 8px; margin-top: 8px; }
-    .btn-admin { background: transparent; border: 1px solid #475569; color: #94a3b8; font-size: 12px; padding: 8px; margin-top: 10px; }
-    .btn-secondary { background: #475569; font-size: 12px; }
-    .next-box { background: #0f172a; border: 2px solid #38bdf8; border-radius: 10px; padding: 12px; text-align: center; margin-bottom: 12px; }
-    .badge { display: inline-block; background: #1e3a8a; color: #93c5fd; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; margin-bottom: 6px; }
-    .next-amount { font-size: 34px; font-weight: bold; color: #38bdf8; margin: 4px 0; overflow-wrap: anywhere; }
-    .row { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; font-size: 13px; border-bottom: 1px solid #334155; padding-bottom: 4px; }
-    .row strong { text-align: right; }
-    .alert { padding: 12px; border-radius: 8px; text-align: center; font-weight: bold; margin-bottom: 12px; display: none; font-size: 14px; }
-    .alert-win { background: #14532d; color: #4ade80; border: 1px solid #22c55e; }
-    .alert-loss { background: #7f1d1d; color: #fca5a5; border: 1px solid #ef4444; }
-    .alert-info { background: #1e3a8a; color: #93c5fd; border: 1px solid #3b82f6; }
-    .error-box { background: #450a0a; border: 1px solid #ef4444; color: #fca5a5; padding: 10px; border-radius: 8px; font-size: 13px; text-align: center; margin-top: 10px; display: none; font-weight: bold; }
-    .success-box { background: #14532d; border: 1px solid #22c55e; color: #4ade80; padding: 10px; border-radius: 8px; font-size: 13px; text-align: center; margin-top: 10px; display: none; }
-    .lock-panel { background: #450a0a; border: 1px solid #ef4444; padding: 12px; border-radius: 8px; text-align: center; margin-bottom: 12px; display: none; }
-    .timer { font-size: 22px; font-weight: bold; color: #fbbf24; margin: 6px 0; }
-    table { width: 100%; margin-top: 8px; border-collapse: collapse; text-align: center; font-size: 12px; }
-    th, td { padding: 6px 3px; border-bottom: 1px solid #334155; }
-    th { color: #94a3b8; }
-    #loginScreen { margin-top: 20px; } #appScreen { display: none; }
-    #adminPanel { display: none; background: #0f172a; border: 1px dashed #38bdf8; padding: 12px; border-radius: 8px; margin-top: 10px; }
-    .divider { border-top: 1px solid #334155; margin: 16px 0; }
-    .small-note { color: #94a3b8; font-size: 11px; line-height: 1.45; }
-    .history-wrap { overflow-x: auto; }
-    #archiveList { padding-left: 18px; font-size: 12px; color: #cbd5e1; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>Trading VIP • Capital Guard</title>
+<style>
+:root{--bg:#071426;--panel:#10233c;--panel2:#0b1b30;--line:#1e4264;--blue:#12b8f5;--cyan:#48d9ff;--text:#edf7ff;--muted:#91a9bf;--green:#25d695;--red:#ff647c;--gold:#ffc857}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#123253 0,#071426 48%,#050d19 100%);color:var(--text);font-family:Arial,sans-serif;padding:16px;max-width:1050px;margin:auto}
+button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 16px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#12b8f5,#1766cf);display:grid;place-items:center;font-size:22px;box-shadow:0 0 24px #12b8f544}
+h1{font-size:18px;margin:0} .sub{font-size:11px;color:var(--muted);margin-top:4px}
+.status{font-size:11px;color:var(--green);border:1px solid #1c765d;border-radius:30px;padding:7px 10px}
+.card{background:linear-gradient(145deg,#102641ee,#0b1a2eee);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 12px 35px #0003}
+h2{font-size:17px;margin:0 0 14px;color:var(--cyan)}h3{font-size:14px;color:var(--cyan);margin:0 0 12px}
+p{line-height:1.5}.muted,.note{color:var(--muted);font-size:12px}.note{line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.field{min-width:0}.field label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.4px}
+input{width:100%;background:#071629;border:1px solid #244663;color:var(--text);padding:11px;border-radius:9px;outline:none;min-width:0}
+input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #48d9ff20}
+.btn{border:0;border-radius:10px;padding:12px 14px;font-weight:700;color:white;background:#176bd1}
+.btn:hover{filter:brightness(1.1)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-primary{background:linear-gradient(90deg,#087fd1,#12b8f5)}.btn-green{background:#12875f}.btn-red{background:#c83e59}.btn-gray{background:#29445e}.btn-outline{background:transparent;border:1px solid #315675;color:#b9d5eb}
+.btn-small{padding:8px 10px;font-size:12px}.full{width:100%;margin-top:12px}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.login{max-width:470px;margin:7vh auto}
+.login .logo{margin:auto auto 12px}.login-title{text-align:center}
+.error,.success,.info{display:none;padding:10px;border-radius:9px;font-size:12px;margin-top:10px}
+.error{background:#451b2a;color:#ff9dad;border:1px solid #a63b54}.success{background:#103b30;color:#76efbf;border:1px solid #1d8e68}.info{background:#102f4d;color:#9bdcff;border:1px solid #23628b}
+.metric{background:#091a2d;border:1px solid #1c3d5b;border-radius:12px;padding:12px;min-width:0}
+.metric small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+.metric strong{display:block;font-size:18px;margin-top:7px;overflow-wrap:anywhere}
+.metric .positive{color:var(--green)}.metric .negative{color:var(--red)}
+.next{border:1px solid #12b8f5;border-radius:14px;background:linear-gradient(145deg,#0b2945,#08182a);text-align:center;padding:16px;margin-bottom:13px;box-shadow:0 0 25px #12b8f51c}
+.pill{display:inline-block;padding:5px 10px;border-radius:20px;background:#123b64;color:#8bdcff;font-size:11px;font-weight:bold;margin-bottom:8px}
+.amount{font-size:clamp(30px,7vw,42px);font-weight:800;color:var(--cyan);margin:5px 0}
+.trade-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}
+.trade-actions .btn{font-size:15px;padding:15px 8px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #1c3650;font-size:12px}.line strong{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:11px;min-width:460px}th,td{padding:9px 6px;border-bottom:1px solid #1c3650;text-align:center}th{color:var(--muted)}
+.table-wrap{overflow:auto}.lock{border:1px solid #a63b54;background:#3b1927;padding:13px;border-radius:12px;margin-bottom:14px;text-align:center}.timer{font-size:24px;color:var(--gold);font-weight:bold;margin:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs button{flex:1;min-width:110px}
+.admin-box{border:1px solid #a87b27;background:#2b2518;border-radius:12px;padding:14px;margin-top:12px}
+.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+footer{text-align:center;color:#607d96;font-size:10px;padding:10px}
+@media(min-width:700px){body{padding:24px}.main-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.main-grid .card{margin-bottom:14px}.login{margin-top:9vh}}
+@media(max-width:420px){body{padding:10px}.card{padding:13px}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <div id="loginScreen" class="card">
-    <h2>🔒 Aksè Kalkilatè VIP</h2>
-    <p style="font-size:13px;color:#94a3b8;text-align:center;">Antre email ak kòd aksè ou, oswa mande administratè a otorizasyon.</p>
-    <div class="group"><label>Email ou</label><input type="email" id="userEmailInput" placeholder="ekzanp@gmail.com" autocomplete="username"></div>
-    <div class="group"><label>Kòd aksè</label><input type="password" id="accessCodeInput" placeholder="Antre kòd aksè ou" autocomplete="current-password"></div>
-    <button class="btn btn-start" id="loginBtn">Antre nan Kalkilatè a</button>
-    <div id="loginError" class="error-box">⛔ Email oswa kòd aksè a pa kòrèk. Kontakte administratè a.</div>
-    <div class="divider"></div>
-    <h3>📩 Ou poko gen kòd? Mande aksè</h3>
-    <p class="small-note">Antre email ou pou prepare yon demann bay administratè a.</p>
-    <div class="group"><input type="email" id="regEmailInput" placeholder="Mete email ou isit la"></div>
-    <button class="btn btn-reg" id="requestBtn">Voye Demand Enskripsyon</button>
-    <div id="regStatus" class="success-box"></div>
-    <button class="btn btn-admin" id="adminToggleBtn">⚙️ Paramèt Otorizasyon (Admin)</button>
-    <div id="adminPanel">
-      <h3 style="color:#fbbf24;">🛡️ Panèl Otorizasyon Admin</h3>
-      <div class="group"><label>Modpas Admin</label><input type="password" id="adminPassInput" placeholder="Modpas Admin"></div>
-      <div class="group"><label>Email pou otorize sou aparèy sa a</label><input type="email" id="approveEmailInput" placeholder="email.itilizate@gmail.com"></div>
-      <button class="btn btn-win" style="font-size:13px;padding:10px;" id="authorizeBtn">✅ Konfime Otorizasyon</button>
-      <div id="adminMsg" style="font-size:12px;margin-top:8px;text-align:center;"></div>
-      <p class="small-note">Lis sa a rete sou navigatè/aparèy sa a sèlman. Li pa senkronize ak lòt aparèy.</p>
-    </div>
+<section id="loginScreen" class="login card">
+  <div class="login-title"><div class="logo">◆</div><h1>TRADING VIP</h1><div class="sub">CAPITAL GUARD • SESSION MANAGER</div></div>
+  <div style="height:18px"></div>
+  <h2>🔐 Aksè sistèm nan</h2>
+  <div class="field"><label>Email</label><input id="email" type="email" autocomplete="username" placeholder="ou@email.com"></div>
+  <div class="field" style="margin-top:10px"><label>Kòd aksè</label><input id="accessCode" type="password" autocomplete="current-password" placeholder="Antre kòd aksè ou"></div>
+  <button class="btn btn-primary full" id="loginBtn">Konekte</button>
+  <div id="loginError" class="error">Email oswa kòd aksè pa kòrèk.</div>
+  <div style="border-top:1px solid var(--line);margin:18px 0"></div>
+  <h3>Ou poko gen aksè?</h3>
+  <div class="field"><label>Email pou demann aksè</label><input id="requestEmail" type="email" placeholder="ou@email.com"></div>
+  <button class="btn btn-outline full" id="requestBtn">Prepare demann aksè</button>
+  <div id="requestMsg" class="info"></div>
+  <button class="btn btn-gray full" id="showAdminLogin">🛡️ Antre kòm administratè</button>
+  <div id="adminLogin" class="admin-box hidden">
+    <h3 style="color:var(--gold)">Admin Login</h3>
+    <div class="field"><label>Email administratè</label><input id="adminEmail" type="email" placeholder="Email admin"></div>
+    <div class="field" style="margin-top:9px"><label>Modpas administratè</label><input id="adminPassword" type="password" placeholder="Modpas admin"></div>
+    <button class="btn btn-primary full" id="adminLoginBtn">Ouvri Dashboard Admin</button>
+    <div id="adminLoginError" class="error"></div>
   </div>
+  <p class="note" style="margin-top:15px">Remak: vèsyon sa a sove enfòmasyon lokalman sou aparèy/navigatè a. Li pa bay sekirite sèvè oswa senkronizasyon ant aparèy.</p>
+</section>
 
-  <div id="appScreen">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-      <span id="loggedUserBadge" style="font-size:11px;color:#94a3b8;overflow-wrap:anywhere;"></span>
-      <button id="logoutBtn" style="background:none;border:none;color:#ef4444;font-size:12px;cursor:pointer;font-weight:bold;">🚪 Dekonekte</button>
-    </div>
-    <h2>Kalkilatè Sesyon Trading</h2>
-    <div class="card">
-      <div class="grid">
-        <div class="group"><label>Kapital Depa ($ / €)</label><input type="number" id="startCap" value="100" min="0.01" step="0.01"></div>
-        <div class="group"><label>Payout (%)</label><input type="number" id="payout" value="90" min="0.01" max="1000" step="0.01"></div>
-        <div class="group"><label>Pwofi Total Sib</label><input type="number" id="totalTarget" value="10" min="0.01" step="0.01"></div>
-        <div class="group"><label>Limit Pèt Maks</label><input type="number" id="maxLoss" value="10" min="0.01" step="0.01"></div>
-        <div class="group"><label>Kantite Sesyon (1 a 10)</label><input type="number" id="numSessions" value="3" min="1" max="10"></div>
-        <div class="group"><label>Trade pa Sesyon (1 a 10)</label><input type="number" id="maxClicks" value="6" min="1" max="10"></div>
-      </div>
-      <button class="btn btn-start" id="btnStart">Kòmanse / Nouvo Sesyon</button>
-      <p class="small-note">Lè ou kòmanse yon nouvo sesyon, sesyon ki fini an ap antre nan achiv la.</p>
-    </div>
+<section id="appScreen" class="hidden">
+<header>
+ <div class="brand"><div class="logo">◆</div><div><h1>CAPITAL GUARD PRO</h1><div class="sub">TRADING SESSION DASHBOARD</div></div></div>
+ <div class="top-actions"><span class="status">● SYSTEM READY</span><button class="btn btn-outline btn-small" id="logoutBtn">Dekonekte</button></div>
+</header>
+<div class="line"><span id="userLabel">Kont</span><strong id="roleLabel">USER</strong></div>
+<div id="adminNav" class="tabs hidden"><button class="btn btn-gray btn-small" id="backToCalc">Kalkilatris</button><button class="btn btn-outline btn-small" id="openAdmin">Dashboard Admin</button></div>
 
-    <div class="lock-panel" id="lockPanel">
-      <div id="lockReason" style="font-weight:bold;font-size:15px;"></div>
-      <div style="font-size:12px;color:#cbd5e1;margin-top:4px;">Kalkilatè a bloke pandan 5 èdtan pou sekirite.</div>
-      <div class="timer" id="lockTimer">05:00:00</div>
-      <button class="btn btn-unlock" id="unlockBtn">🔓 Anile poz la (Admin)</button>
+<div id="calculatorView">
+ <div class="main-grid">
+  <div>
+   <div class="card">
+    <h2>⚙️ Paramèt sesyon</h2>
+    <div class="grid">
+     <div class="field"><label>Kapital depa ($)</label><input type="number" id="startCap" value="100" min=".01" step=".01"></div>
+     <div class="field"><label>Payout (%)</label><input type="number" id="payout" value="90" min=".01" max="1000" step=".01"></div>
+     <div class="field"><label>Sib pwofi total ($)</label><input type="number" id="totalTarget" value="10" min=".01" step=".01"></div>
+     <div class="field"><label>Limit pèt ($)</label><input type="number" id="maxLoss" value="10" min=".01" step=".01"></div>
+     <div class="field"><label>Kantite sesyon</label><input type="number" id="numSessions" value="3" min="1" max="10"></div>
+     <div class="field"><label>Trade pa sesyon</label><input type="number" id="maxClicks" value="6" min="1" max="10"></div>
     </div>
-
-    <div class="card">
-      <div id="statusAlert" class="alert"></div>
-      <div class="next-box">
-        <div class="badge" id="sessionBadge">Sesyon 1 / 3 • Trade 1 / 6</div>
-        <div style="font-size:12px;color:#94a3b8;">Montan pou pwochen operasyon an</div>
-        <div class="next-amount" id="nextStake">0.00</div>
-        <div style="font-size:12px;color:#94a3b8;" id="calcDetail">Kalkil pwochen miz la</div>
-      </div>
-      <div class="grid" style="margin-bottom:12px;">
-        <button class="btn btn-win" id="btnWin">✅ GENYEN (+)</button>
-        <button class="btn btn-loss" id="btnLoss">❌ PÈDI (-)</button>
-      </div>
-      <div class="row"><span>Kapital Aktyèl:</span><strong id="curCap">100.00</strong></div>
-      <div class="row"><span>Pwofi / Pèt Total:</span><strong id="netPnL">0.00</strong></div>
-      <div class="row"><span>Objektif chak Sesyon:</span><strong id="sessionGoalText">3.33</strong></div>
-      <div class="row"><span>Pèt nan Sesyon sa a:</span><strong id="sessionLossText" style="color:#ef4444;">0.00</strong></div>
-      <div class="row"><span>Maj Pèt ki Rete:</span><strong id="remLossText">10.00</strong></div>
-      <h3 style="margin-top:14px;">Istorik tranzaksyon</h3>
-      <div class="history-wrap">
-        <table>
-          <thead><tr><th>Ses.</th><th>Trade</th><th>Miz</th><th>Rezilta</th><th>Kapital</th></tr></thead>
-          <tbody id="historyBody"></tbody>
-        </table>
-      </div>
+    <button class="btn btn-primary full" id="startBtn">＋ Kòmanse / Nouvo sesyon</button>
+    <p class="note">Nouvo sesyon an ap achive sesyon aktyèl la anvan li rekòmanse.</p>
+   </div>
+   <div id="lockPanel" class="lock hidden"><strong id="lockReason">Poz sekirite aktive</strong><div class="note">Kalkilatè a bloke pandan 5 èdtan.</div><div class="timer" id="lockTimer">05:00:00</div><button class="btn btn-outline btn-small" id="unlockBtn">Debloke (Admin)</button></div>
+   <div class="card">
+    <h2>📊 Rezilta sesyon an</h2><div id="alert" class="info"></div>
+    <div class="next"><span class="pill" id="sessionBadge">Sesyon 1/3 • Trade 1/6</span><div class="sub">MONTAN POU PWOCHEN TRADE</div><div class="amount" id="nextStake">0.00</div><div class="note" id="calcDetail">Kalkil pwochen miz la</div></div>
+    <div class="trade-actions"><button class="btn btn-green" id="winBtn">✓ GENYEN</button><button class="btn btn-red" id="lossBtn">✕ PÈDI</button></div>
+    <div class="grid3">
+     <div class="metric"><small>Kapital aktyèl</small><strong id="balance">100.00</strong></div>
+     <div class="metric"><small>Pwofi / Pèt</small><strong id="pnl">0.00</strong></div>
+     <div class="metric"><small>Sib sesyon</small><strong id="sessionGoal">3.33</strong></div>
+     <div class="metric"><small>Pèt sesyon</small><strong id="sessionLoss">0.00</strong></div>
+     <div class="metric"><small>Maj pèt rete</small><strong id="remainingLoss">10.00</strong></div>
+     <div class="metric"><small>Trade fèt</small><strong id="tradesDone">0</strong></div>
     </div>
-    <div class="card">
-      <h3>📚 Sesyon anvan yo</h3>
-      <div id="archiveEmpty" class="small-note">Pa gen sesyon achive pou kounye a.</div>
-      <ol id="archiveList"></ol>
-      <button class="btn btn-secondary" id="clearArchiveBtn">Efase achiv yo</button>
-    </div>
+   </div>
   </div>
+  <div>
+   <div class="card"><h2>📈 Istorik tranzaksyon</h2><div class="table-wrap"><table><thead><tr><th>Ses.</th><th>Trade</th><th>Miz</th><th>Rezilta</th><th>Balans</th></tr></thead><tbody id="historyBody"></tbody></table></div></div>
+   <div class="card"><h2>🗂️ Sesyon achive</h2><div id="archiveEmpty" class="note">Pa gen sesyon achive pou kounye a.</div><ol id="archiveList" class="note"></ol><button class="btn btn-outline btn-small full" id="clearArchiveBtn">Efase achiv yo</button></div>
+  </div>
+ </div>
+</div>
+
+<div id="adminView" class="hidden">
+ <div class="card"><h2>🛡️ Dashboard Administratè</h2><p class="note">Kontwòl lokal sistèm nan sou navigatè sa a.</p>
+  <div class="grid3">
+   <div class="metric"><small>Itilizatè otorize</small><strong id="approvedCount">0</strong></div>
+   <div class="metric"><small>Demann aksè</small><strong id="requestCount">0</strong></div>
+   <div class="metric"><small>Sesyon achive</small><strong id="archiveCount">0</strong></div>
+  </div>
+ </div>
+ <div class="card"><h3>➕ Otorize yon itilizatè</h3>
+  <div class="field"><label>Email itilizatè</label><input id="approveEmail" type="email" placeholder="itilizate@email.com"></div>
+  <div class="field" style="margin-top:9px"><label>Kòd aksè pou itilizatè a</label><input id="newUserCode" type="password" placeholder="Kreye yon kòd aksè"></div>
+  <button class="btn btn-primary full" id="approveBtn">Otorize itilizatè</button><div id="approveMsg" class="success"></div>
+ </div>
+ <div class="card"><h3>👥 Itilizatè ki gen aksè</h3><div id="usersList" class="note">Pa gen itilizatè.</div></div>
+ <div class="card"><h3>📩 Demann aksè</h3><div id="requestsList" class="note">Pa gen demann.</div></div>
+ <div class="card"><h3>⚙️ Kontwòl sistèm</h3><button class="btn btn-outline full" id="adminUnlockAll">Anile poz sekirite lokal la</button><button class="btn btn-red full" id="adminClearRequests">Efase tout demann aksè</button><p class="note">Pa gen okenn bouton isit la ki ka kontwole kont broker la oswa pase lòd trading.</p></div>
+</div>
+<footer>TRADING VIP • Risk management tool • Verifye tout valè anvan ou trade.</footer>
+</section>
 
 <script>
 'use strict';
-
-/*
-  VÈSYON LOKAL:
-  Done yo sove nan localStorage sou menm navigatè/aparèy la.
-  Pa mete sekrè reyèl nan JavaScript piblik. Pou vrè sekirite ak aksè
-  ant plizyè aparèy, konekte Firebase/yon sèvè otantifikasyon pita.
+/* KONFIGIRASYON DEMO LOKAL:
+   Chanje valè sa yo anvan ou distribye fichye a.
+   Pou pwoteksyon reyèl, itilize backend/authentication; modpas nan HTML pa sekrè.
 */
-const MASTER_ACCESS_CODE = 'Rayurn@505';
-const ADMIN_PASSWORD = 'ADMIN505';
-const ADMIN_EMAIL = 'massiyonreginald80@gmail.com';
-
-const AUTH_KEY = 'calc_vip_auth_session';
-const APPROVED_LIST_KEY = 'calc_vip_approved_emails';
-const STATE_KEY = 'calc_vip_saved_state';
-const ARCHIVE_KEY = 'calc_vip_session_archive';
-const LOCK_KEY = 'calc_vip_lock_until';
-const LOCK_MSG_KEY = 'calc_vip_lock_reason';
-const LOCK_DURATION = 5 * 60 * 60 * 1000;
-
-let state = null;
-let lockInterval = null;
-
-const $ = id => document.getElementById(id);
-const money = n => Number(n || 0).toFixed(2);
-
-function readJSON(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch (error) {
-    console.error('Done lokal pa lizib:', key, error);
-    return fallback;
-  }
-}
-function saveState() {
-  if (!state) return;
-  try {
-    localStorage.setItem(STATE_KEY, JSON.stringify(state));
-  } catch (error) {
-    alert('Navigatè a pa kapab sove done yo. Verifye espas depo a.');
-  }
-}
-function validEmail(email) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-function parseNum(id) {
-  return Number($(id).value);
-}
-function getSettings() {
-  return {
-    startCap: parseNum('startCap'),
-    payout: parseNum('payout'),
-    totalTarget: parseNum('totalTarget'),
-    maxLoss: parseNum('maxLoss'),
-    numSessions: parseNum('numSessions'),
-    maxClicks: parseNum('maxClicks')
-  };
-}
-function settingsAreValid(s) {
-  return Number.isFinite(s.startCap) && s.startCap > 0 &&
-    Number.isFinite(s.payout) && s.payout > 0 && s.payout <= 1000 &&
-    Number.isFinite(s.totalTarget) && s.totalTarget > 0 &&
-    Number.isFinite(s.maxLoss) && s.maxLoss > 0 &&
-    Number.isInteger(s.numSessions) && s.numSessions >= 1 && s.numSessions <= 10 &&
-    Number.isInteger(s.maxClicks) && s.maxClicks >= 1 && s.maxClicks <= 10;
-}
-
-function requestAuthorization() {
-  const email = $('regEmailInput').value.trim().toLowerCase();
-  const status = $('regStatus');
-  status.style.display = 'block';
-  if (!validEmail(email)) {
-    status.textContent = 'Tanpri antre yon email ki valid.';
-    status.style.background = '#450a0a';
-    status.style.color = '#fca5a5';
-    return;
-  }
-  const subject = encodeURIComponent('Demann aksè Kalkilatè VIP');
-  const body = encodeURIComponent('Bonjou, mwen ta renmen mande aksè.\nEmail mwen: ' + email);
-  status.textContent = 'N ap louvri aplikasyon email ou pou voye demann lan.';
-  status.style.background = '';
-  status.style.color = '';
-  window.location.href = `mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`;
-}
-
-function toggleAdminPanel() {
-  $('adminPanel').style.display = $('adminPanel').style.display === 'block' ? 'none' : 'block';
-}
-function authorizeUser() {
-  const pass = $('adminPassInput').value;
-  const email = $('approveEmailInput').value.trim().toLowerCase();
-  const msg = $('adminMsg');
-  if (pass !== ADMIN_PASSWORD) {
-    msg.textContent = 'Modpas administratè a pa kòrèk.';
-    msg.style.color = '#ef4444';
-    return;
-  }
-  if (!validEmail(email)) {
-    msg.textContent = 'Tanpri antre yon email ki valid.';
-    msg.style.color = '#ef4444';
-    return;
-  }
-  const approved = readJSON(APPROVED_LIST_KEY, []);
-  if (!approved.includes(email)) approved.push(email);
-  localStorage.setItem(APPROVED_LIST_KEY, JSON.stringify(approved));
-  msg.textContent = 'Email sa a otorize sou aparèy sa a.';
-  msg.style.color = '#4ade80';
-  $('approveEmailInput').value = '';
-}
-function checkAccess() {
-  const email = $('userEmailInput').value.trim().toLowerCase();
-  const code = $('accessCodeInput').value;
-  const approved = readJSON(APPROVED_LIST_KEY, []);
-  const adminOK = email === ADMIN_EMAIL.toLowerCase() && code === ADMIN_PASSWORD;
-  const userOK = approved.includes(email) && code === MASTER_ACCESS_CODE;
-  if (!validEmail(email) || !(adminOK || userOK)) {
-    $('loginError').style.display = 'block';
-    return;
-  }
-  $('loginError').style.display = 'none';
-  localStorage.setItem(AUTH_KEY, email);
-  showApp(email);
-}
-function logout() {
-  localStorage.removeItem(AUTH_KEY);
-  $('appScreen').style.display = 'none';
-  $('loginScreen').style.display = 'block';
-  $('accessCodeInput').value = '';
-}
-function showApp(email) {
-  $('loginScreen').style.display = 'none';
-  $('appScreen').style.display = 'block';
-  $('loggedUserBadge').textContent = 'Konekte: ' + email;
-  const saved = readJSON(STATE_KEY, null);
-  if (saved && validateSavedState(saved)) {
-    state = saved;
-    fillSettings(saved);
-  } else {
-    state = null;
-    if (saved) localStorage.removeItem(STATE_KEY);
-    initSession(true);
-  }
-  renderArchive();
-  applyLockState();
-  updateUI();
-}
-function validateSavedState(s) {
-  return s && typeof s === 'object' &&
-    Number.isFinite(Number(s.startCap)) && Number.isFinite(Number(s.balance)) &&
-    Number.isFinite(Number(s.payout)) && Number.isFinite(Number(s.totalTarget)) &&
-    Number.isFinite(Number(s.maxLoss)) && Number.isInteger(Number(s.numSessions)) &&
-    Number.isInteger(Number(s.maxClicks)) && Number.isInteger(Number(s.currentSession)) &&
-    Number.isInteger(Number(s.tradesThisSession)) && Array.isArray(s.history);
-}
-function fillSettings(s) {
-  $('startCap').value = s.startCap;
-  $('payout').value = s.payout;
-  $('totalTarget').value = s.totalTarget;
-  $('maxLoss').value = s.maxLoss;
-  $('numSessions').value = s.numSessions;
-  $('maxClicks').value = s.maxClicks;
-}
-function initSession(firstStart = false) {
-  const settings = getSettings();
-  if (!settingsAreValid(settings)) {
-    alert('Verifye paramèt yo: kapital, sib, limit pèt ak kantite sesyon/trade yo.');
-    return;
-  }
-  if (!firstStart && state && !confirm('Kòmanse yon nouvo sesyon? Sesyon aktyèl la ap antre nan achiv la.')) return;
-
-  if (!firstStart && state && state.history.length) archiveCurrentSession();
-
-  state = {
-    ...settings,
-    balance: settings.startCap,
-    currentSession: 1,
-    tradesThisSession: 0,
-    sessionStartBalance: settings.startCap,
-    history: [],
-    finished: false,
-    createdAt: new Date().toISOString()
-  };
-  localStorage.removeItem(LOCK_KEY);
-  localStorage.removeItem(LOCK_MSG_KEY);
-  saveState();
-  applyLockState();
-  updateUI();
-  renderArchive();
-}
-function archiveCurrentSession() {
-  const archives = readJSON(ARCHIVE_KEY, []);
-  archives.unshift({
-    createdAt: state.createdAt || new Date().toISOString(),
-    endedAt: new Date().toISOString(),
-    startCap: state.startCap,
-    finalBalance: state.balance,
-    pnl: state.balance - state.startCap,
-    history: state.history || [],
-    finished: !!state.finished
-  });
-  localStorage.setItem(ARCHIVE_KEY, JSON.stringify(archives.slice(0, 100)));
-}
-function calculateNextStake() {
-  if (!state || state.finished || isLocked()) return 0;
-  const sessionTarget = state.totalTarget / state.numSessions;
-  const sessionProfit = state.balance - state.sessionStartBalance;
-  const remainingProfit = Math.max(0, sessionTarget - sessionProfit);
-  const remainingLoss = Math.max(0, state.maxLoss - Math.max(0, state.startCap - state.balance));
-  if (remainingProfit <= 0 || remainingLoss <= 0 || state.balance <= 0) return 0;
-  const stakeNeeded = remainingProfit / (state.payout / 100);
-  return Math.max(0, Math.min(stakeNeeded, state.balance, remainingLoss));
-}
-function recordTrade(won) {
-  if (!state || state.finished || isLocked()) return;
-  const stake = calculateNextStake();
-  if (!(stake > 0)) {
-    updateUI();
-    return;
-  }
-  const before = state.balance;
-  const pnl = won ? stake * (state.payout / 100) : -stake;
-  state.balance = Math.max(0, state.balance + pnl);
-  state.tradesThisSession += 1;
-  state.history.push({
-    session: state.currentSession,
-    trade: state.tradesThisSession,
-    stake,
-    result: won ? 'GENYEN' : 'PÈDI',
-    pnl,
-    balance: state.balance,
-    time: new Date().toISOString()
-  });
-
-  const totalDrawdown = Math.max(0, state.startCap - state.balance);
-  const sessionProfit = state.balance - state.sessionStartBalance;
-  const sessionTarget = state.totalTarget / state.numSessions;
-
-  if (totalDrawdown >= state.maxLoss - 0.0000001) {
-    triggerLock('Limit pèt maksimòm lan rive.');
-  } else if (sessionProfit >= sessionTarget - 0.0000001 ||
-             state.tradesThisSession >= state.maxClicks) {
-    if (state.currentSession >= state.numSessions) {
-      state.finished = true;
-    } else {
-      state.currentSession += 1;
-      state.tradesThisSession = 0;
-      state.sessionStartBalance = state.balance;
-    }
-  }
-  saveState();
-  updateUI();
-}
-function showAlert(message, className) {
-  const box = $('statusAlert');
-  box.textContent = message;
-  box.className = 'alert ' + className;
-  box.style.display = 'block';
-}
-function hideAlert() {
-  $('statusAlert').style.display = 'none';
-}
-function updateUI() {
-  if (!state) return;
-  const sessionGoal = state.totalTarget / state.numSessions;
-  const sessionPnL = state.balance - state.sessionStartBalance;
-  const totalPnL = state.balance - state.startCap;
-  const totalLoss = Math.max(0, -totalPnL);
-  const remainingLoss = Math.max(0, state.maxLoss - totalLoss);
-  const nextStake = calculateNextStake();
-
-  $('curCap').textContent = money(state.balance);
-  $('netPnL').textContent = (totalPnL >= 0 ? '+' : '') + money(totalPnL);
-  $('netPnL').style.color = totalPnL >= 0 ? '#4ade80' : '#fca5a5';
-  $('sessionGoalText').textContent = money(sessionGoal);
-  $('sessionLossText').textContent = money(Math.max(0, -sessionPnL));
-  $('remLossText').textContent = money(remainingLoss);
-  $('nextStake').textContent = money(nextStake);
-  $('sessionBadge').textContent = `Sesyon ${Math.min(state.currentSession, state.numSessions)} / ${state.numSessions} • Trade ${Math.min(state.tradesThisSession + 1, state.maxClicks)} / ${state.maxClicks}`;
-  $('calcDetail').textContent = `${money(state.payout)}% payout • Pwofi nèt si w genyen: +${money(nextStake * state.payout / 100)}`;
-
-  const disabled = state.finished || isLocked() || nextStake <= 0;
-  $('btnWin').disabled = disabled;
-  $('btnLoss').disabled = disabled;
-
-  if (state.finished) showAlert('Felisitasyon! Tout sesyon planifye yo fini.', 'alert-win');
-  else if (isLocked()) showAlert('Kalkilatè a an poz pou sekirite.', 'alert-info');
-  else if (nextStake <= 0) showAlert('Pa gen montan disponib pou pwochen trade la.', 'alert-loss');
-  else hideAlert();
-
-  const body = $('historyBody');
-  body.innerHTML = '';
-  [...state.history].reverse().forEach(item => {
-    const tr = document.createElement('tr');
-    const values = [
-      item.session,
-      item.trade,
-      money(item.stake),
-      item.result,
-      money(item.balance)
-    ];
-    values.forEach(value => {
-      const td = document.createElement('td');
-      td.textContent = value;
-      tr.appendChild(td);
-    });
-    body.appendChild(tr);
-  });
-  saveState();
-}
-function triggerLock(reason) {
-  localStorage.setItem(LOCK_KEY, String(Date.now() + LOCK_DURATION));
-  localStorage.setItem(LOCK_MSG_KEY, reason);
-  applyLockState();
-}
-function isLocked() {
-  const until = Number(localStorage.getItem(LOCK_KEY) || 0);
-  if (!until || Date.now() >= until) {
-    localStorage.removeItem(LOCK_KEY);
-    localStorage.removeItem(LOCK_MSG_KEY);
-    return false;
-  }
-  return true;
-}
-function applyLockState() {
-  const panel = $('lockPanel');
-  if (isLocked()) {
-    panel.style.display = 'block';
-    $('lockReason').textContent = localStorage.getItem(LOCK_MSG_KEY) || 'Poz sekirite aktive.';
-    if (lockInterval) clearInterval(lockInterval);
-    lockInterval = setInterval(updateLockTimer, 1000);
-    updateLockTimer();
-  } else {
-    panel.style.display = 'none';
-    if (lockInterval) {
-      clearInterval(lockInterval);
-      lockInterval = null;
-    }
-  }
-}
-function updateLockTimer() {
-  const remaining = Number(localStorage.getItem(LOCK_KEY) || 0) - Date.now();
-  if (remaining <= 0) {
-    if (lockInterval) clearInterval(lockInterval);
-    lockInterval = null;
-    applyLockState();
-    updateUI();
-    return;
-  }
-  const seconds = Math.floor(remaining / 1000);
-  const hours = Math.floor(seconds / 3600);
-  const minutes = Math.floor((seconds % 3600) / 60);
-  const secs = seconds % 60;
-  $('lockTimer').textContent = [hours, minutes, secs].map(n => String(n).padStart(2, '0')).join(':');
-}
-function unlockManual() {
-  const pass = prompt('Antre modpas administratè a pou anile poz la:');
-  if (pass !== ADMIN_PASSWORD) {
-    alert('Modpas la pa kòrèk.');
-    return;
-  }
-  localStorage.removeItem(LOCK_KEY);
-  localStorage.removeItem(LOCK_MSG_KEY);
-  applyLockState();
-  updateUI();
-}
-function renderArchive() {
-  const archives = readJSON(ARCHIVE_KEY, []);
-  const list = $('archiveList');
-  list.innerHTML = '';
-  $('archiveEmpty').style.display = archives.length ? 'none' : 'block';
-  archives.forEach((item, index) => {
-    const li = document.createElement('li');
-    const date = item.createdAt ? new Date(item.createdAt).toLocaleString() : 'Dat enkoni';
-    li.textContent = `${date} — Kapital final: ${money(item.finalBalance)} — P/L: ${money(item.pnl)} — ${item.history.length} trade`;
-    list.appendChild(li);
-  });
-}
-function clearArchive() {
-  if (!confirm('Èske ou sèten ou vle efase tout sesyon ki nan achiv la? Aksyon sa a pa ka defèt.')) return;
-  localStorage.removeItem(ARCHIVE_KEY);
-  renderArchive();
-}
-
-$('loginBtn').addEventListener('click', checkAccess);
-$('requestBtn').addEventListener('click', requestAuthorization);
-$('adminToggleBtn').addEventListener('click', toggleAdminPanel);
-$('authorizeBtn').addEventListener('click', authorizeUser);
-$('logoutBtn').addEventListener('click', logout);
-$('btnStart').addEventListener('click', () => initSession(false));
-$('btnWin').addEventListener('click', () => recordTrade(true));
-$('btnLoss').addEventListener('click', () => recordTrade(false));
-$('unlockBtn').addEventListener('click', unlockManual);
-$('clearArchiveBtn').addEventListener('click', clearArchive);
-
-$('accessCodeInput').addEventListener('keydown', e => {
-  if (e.key === 'Enter') checkAccess();
-});
-
-window.addEventListener('load', () => {
-  const email = localStorage.getItem(AUTH_KEY);
-  if (email && validEmail(email)) showApp(email);
-});
-window.addEventListener('pagehide', saveState);
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') saveState();
-});
+const CONFIG = {
+  adminEmail: 'CHANGE_ADMIN_EMAIL@example.com',
+  adminPassword: 'CHANGE_ADMIN_PASSWORD',
+  userDefaultCode: 'CHANGE_USER_ACCESS_CODE'
+};
+const K={users:'tvip_users_v2',requests:'tvip_requests_v2',state:'tvip_state_v2',archive:'tvip_archive_v2',lock:'tvip_lock_v2',lockReason:'tvip_lock_reason_v2',auth:'tvip_auth_v2'};
+const LOCK_DURATION=5*60*60*1000;
+const $=id=>document.getElementById(id);
+const money=n=>(Number(n)||0).toFixed(2);
+const read=(key,fb)=>{try{return JSON.parse(localStorage.getItem(key))??fb}catch{return fb}};
+const write=(key,val)=>localStorage.setItem(key,JSON.stringify(val));
+let state=null,lockTimer=null,currentUser=null,isAdmin=false;
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
+function showMsg(id,msg,type='info'){const el=$(id);el.textContent=msg;el.className=type;el.style.display='block'}
+function hide(id){$(id).classList.add('hidden')}function show(id){$(id).classList.remove('hidden')}
+function settings(){return {startCap:+$('startCap').value,payout:+$('payout').value,totalTarget:+$('totalTarget').value,maxLoss:+$('maxLoss').value,numSessions:+$('numSessions').value,maxClicks:+$('maxClicks').value}}
+function validSettings(s){return Number.isFinite(s.startCap)&&s.startCap>0&&Number.isFinite(s.payout)&&s.payout>0&&s.payout<=1000&&Number.isFinite(s.totalTarget)&&s.totalTarget>0&&Number.isFinite(s.maxLoss)&&s.maxLoss>0&&Number.isInteger(s.numSessions)&&s.numSessions>=1&&s.numSessions<=10&&Number.isInteger(s.maxClicks)&&s.maxClicks>=1&&s.maxClicks<=10}
+function fillSettings(s){for(const k of ['startCap','payout','totalTarget','maxLoss','numSessions','maxClicks'])$(k).value=s[k]}
+function requestAccess(){const email=$('requestEmail').value.trim().toLowerCase();if(!validEmail(email))return showMsg('requestMsg','Antre yon email ki valid.','error');const req=read(K.requests,[]);if(!req.includes(email))req.push(email);write(K.requests,req);showMsg('requestMsg','Demann lan anrejistre sou aparèy sa a. Kontakte administratè a pou pataje demann lan.','info')}
+function login(){const email=$('email').value.trim().toLowerCase(),code=$('accessCode').value;const users=read(K.users,{});if(!validEmail(email)||users[email]!==code){showMsg('loginError','Email oswa kòd aksè pa kòrèk.','error');return}currentUser=email;isAdmin=false;enterApp()}
+function adminLogin(){const email=$('adminEmail').value.trim().toLowerCase();if(email!==CONFIG.adminEmail.toLowerCase()||$('adminPassword').value!==CONFIG.adminPassword){showMsg('adminLoginError','Enfòmasyon administratè yo pa kòrèk.','error');return}currentUser=email;isAdmin=true;enterApp()}
+function enterApp(){hide('loginScreen');show('appScreen');$('userLabel').textContent='Konekte: '+currentUser;$('roleLabel').textContent=isAdmin?'ADMINISTRATÈ':'ITILIZATÈ';if(isAdmin)show('adminNav');else hide('adminNav');const saved=read(K.state,null);if(saved&&validSaved(saved)){state=saved;fillSettings(saved)}else{state=null;newSession(true)}renderArchive();updateLock();render();if(isAdmin)renderAdmin()}
+function validSaved(s){return s&&typeof s==='object'&&Number.isFinite(+s.balance)&&Number.isFinite(+s.startCap)&&Array.isArray(s.history)&&Number.isInteger(+s.currentSession)}
+function logout(){localStorage.removeItem(K.auth);currentUser=null;isAdmin=false;hide('appScreen');show('loginScreen');$('accessCode').value='';$('adminPassword').value=''}
+function newSession(first=false){const s=settings();if(!validSettings(s)){alert('Verifye kapital, payout, sib, limit pèt ak kantite sesyon/trade.');return}if(!first&&state&&!confirm('Kòmanse yon nouvo sesyon? Sesyon aktyèl la ap antre nan achiv la.'))return;if(!first&&state&&state.history.length)archiveSession();state={...s,balance:s.startCap,currentSession:1,tradesThisSession:0,sessionStartBalance:s.startCap,history:[],finished:false,createdAt:new Date().toISOString()};localStorage.removeItem(K.lock);localStorage.removeItem(K.lockReason);save();updateLock();render();renderArchive()}
+function save(){if(state)write(K.state,state)}
+function archiveSession(){const a=read(K.archive,[]);a.unshift({createdAt:state.createdAt,endedAt:new Date().toISOString(),startCap:state.startCap,finalBalance:state.balance,pnl:state.balance-state.startCap,history:state.history,finished:state.finished});write(K.archive,a.slice(0,100))}
+function nextStake(){if(!state||state.finished||isLocked())return 0;const target=state.totalTarget/state.numSessions;const profit=state.balance-state.sessionStartBalance;const remainingProfit=Math.max(0,target-profit);const remainingLoss=Math.max(0,state.maxLoss-Math.max(0,state.startCap-state.balance));if(remainingProfit<=0||remainingLoss<=0||state.balance<=0)return 0;return Math.max(0,Math.min(remainingProfit/(state.payout/100),state.balance,remainingLoss))}
+function trade(won){if(!state||state.finished||isLocked())return;const stake=nextStake();if(stake<=0)return render();const pnl=won?stake*state.payout/100:-stake;state.balance=Math.max(0,state.balance+pnl);state.tradesThisSession++;state.history.push({session:state.currentSession,trade:state.tradesThisSession,stake,result:won?'GENYEN':'PÈDI',pnl,balance:state.balance,time:new Date().toISOString()});const dd=Math.max(0,state.startCap-state.balance),sessionProfit=state.balance-state.sessionStartBalance,target=state.totalTarget/state.numSessions;if(dd>=state.maxLoss-.0000001)lockSystem('Limit pèt maksimòm lan rive.');else if(sessionProfit>=target-.0000001||state.tradesThisSession>=state.maxClicks){if(state.currentSession>=state.numSessions)state.finished=true;else{state.currentSession++;state.tradesThisSession=0;state.sessionStartBalance=state.balance}}save();render()}
+function render(){if(!state)return;const stake=nextStake(),pnl=state.balance-state.startCap,sessionPnL=state.balance-state.sessionStartBalance; $('balance').textContent=money(state.balance);$('pnl').textContent=(pnl>=0?'+':'')+money(pnl);$('pnl').className=pnl>=0?'positive':'negative';$('sessionGoal').textContent=money(state.totalTarget/state.numSessions);$('sessionLoss').textContent=money(Math.max(0,-sessionPnL));$('remainingLoss').textContent=money(Math.max(0,state.maxLoss-Math.max(0,-pnl)));$('tradesDone').textContent=state.history.length;$('nextStake').textContent=money(stake);$('sessionBadge').textContent=`Sesyon ${Math.min(state.currentSession,state.numSessions)}/${state.numSessions} • Trade ${Math.min(state.tradesThisSession+1,state.maxClicks)}/${state.maxClicks}`;$('calcDetail').textContent=`Payout ${money(state.payout)}% • Pwofi nèt si genyen: +${money(stake*state.payout/100)}`;$('winBtn').disabled=$('lossBtn').disabled=state.finished||isLocked()||stake<=0;const alert=$('alert');if(state.finished)showMsg('alert','Tout sesyon planifye yo fini.','success');else if(isLocked())showMsg('alert','Poz sekirite aktive.','info');else if(stake<=0)showMsg('alert','Pa gen montan disponib pou pwochen trade la.','error');else alert.style.display='none';const body=$('historyBody');body.replaceChildren();[...state.history].reverse().forEach(t=>{const tr=document.createElement('tr');[t.session,t.trade,money(t.stake),t.result,money(t.balance)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});body.append(tr)});save()}
+function lockSystem(reason){localStorage.setItem(K.lock,String(Date.now()+LOCK_DURATION));localStorage.setItem(K.lockReason,reason);updateLock()}
+function isLocked(){const until=Number(localStorage.getItem(K.lock)||0);if(!until||Date.now()>=until){localStorage.removeItem(K.lock);localStorage.removeItem(K.lockReason);return false}return true}
+function updateLock(){if(!isLocked()){hide('lockPanel');if(lockTimer)clearInterval(lockTimer);lockTimer=null;return}show('lockPanel');$('lockReason').textContent=localStorage.getItem(K.lockReason)||'Poz sekirite aktive';if(lockTimer)clearInterval(lockTimer);lockTimer=setInterval(tickLock,1000);tickLock()}
+function tickLock(){const rem=Number(localStorage.getItem(K.lock)||0)-Date.now();if(rem<=0){updateLock();render();return}const s=Math.floor(rem/1000);$('lockTimer').textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')}
+function unlock(){if(!isAdmin)return alert('Se administratè a sèlman ki ka debloke.');localStorage.removeItem(K.lock);localStorage.removeItem(K.lockReason);updateLock();render()}
+function renderArchive(){const a=read(K.archive,[]);$('archiveEmpty').style.display=a.length?'none':'block';$('archiveList').replaceChildren();a.forEach(x=>{const li=document.createElement('li');li.textContent=`${x.createdAt?new Date(x.createdAt).toLocaleString():'Dat enkoni'} — Kapital: ${money(x.finalBalance)} — P/L: ${money(x.pnl)} — ${(x.history||[]).length} trade`;$('archiveList').append(li)})}
+function clearArchive(){if(!isAdmin)return alert('Se administratè a ki ka efase achiv yo.');if(confirm('Efase tout achiv yo?')){localStorage.removeItem(K.archive);renderArchive();renderAdmin()}}
+function openAdmin(){if(!isAdmin)return alert('Aksè administratè obligatwa.');hide('calculatorView');show('adminView');renderAdmin()}
+function backCalc(){show('calculatorView');hide('adminView')}
+function renderAdmin(){if(!isAdmin)return;const users=read(K.users,{}),req=read(K.requests,[]),arc=read(K.archive,[]);$('approvedCount').textContent=Object.keys(users).length;$('requestCount').textContent=req.length;$('archiveCount').textContent=arc.length;const ul=$('usersList');ul.replaceChildren();Object.keys(users).forEach(email=>{const row=document.createElement('div');row.className='line';const name=document.createElement('span');name.textContent=email;const btn=document.createElement('button');btn.className='btn btn-red btn-small';btn.textContent='Retire';btn.onclick=()=>{if(confirm('Retire aksè pou '+email+'?')){const u=read(K.users,{});delete u[email];write(K.users,u);renderAdmin()}};row.append(name,btn);ul.append(row)});if(!Object.keys(users).length)ul.textContent='Pa gen itilizatè otorize.';const rl=$('requestsList');rl.replaceChildren();req.forEach(email=>{const row=document.createElement('div');row.className='line';const name=document.createElement('span');name.textContent=email;const btn=document.createElement('button');btn.className='btn btn-outline btn-small';btn.textContent='Chwazi';btn.onclick=()=>{$('approveEmail').value=email};row.append(name,btn);rl.append(row)});if(!req.length)rl.textContent='Pa gen demann aksè.'}
+function approve(){if(!isAdmin)return;const email=$('approveEmail').value.trim().toLowerCase(),code=$('newUserCode').value;if(!validEmail(email)||code.length<6)return showMsg('approveMsg','Antre yon email valid ak yon kòd ki gen omwen 6 karaktè.','error');const users=read(K.users,{});users[email]=code;write(K.users,users);write(K.requests,read(K.requests,[]).filter(x=>x!==email));$('approveEmail').value='';$('newUserCode').value='';showMsg('approveMsg','Itilizatè a otorize sou aparèy sa a.','success');renderAdmin()}
+function clearRequests(){if(!isAdmin)return;if(confirm('Efase tout demann aksè yo?')){localStorage.removeItem(K.requests);renderAdmin()}}
+$('loginBtn').onclick=login;$('requestBtn').onclick=requestAccess;$('showAdminLogin').onclick=()=> $('adminLogin').classList.toggle('hidden');$('adminLoginBtn').onclick=adminLogin;$('logoutBtn').onclick=logout;$('startBtn').onclick=()=>newSession(false);$('winBtn').onclick=()=>trade(true);$('lossBtn').onclick=()=>trade(false);$('unlockBtn').onclick=unlock;$('clearArchiveBtn').onclick=clearArchive;$('openAdmin').onclick=openAdmin;$('backToCalc').onclick=backCalc;$('approveBtn').onclick=approve;$('adminUnlockAll').onclick=unlock;$('adminClearRequests').onclick=clearRequests;
+$('accessCode').addEventListener('keydown',e=>{if(e.key==='Enter')login()});$('adminPassword').addEventListener('keydown',e=>{if(e.key==='Enter')adminLogin()});
+window.addEventListener('pagehide',save);
 </script>
 </body>
 </html>
