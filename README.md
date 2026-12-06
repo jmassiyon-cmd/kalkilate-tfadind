@@ -1,1 +1,1 @@
-# kalkilate-tfadind
+# kalkilate-trading
