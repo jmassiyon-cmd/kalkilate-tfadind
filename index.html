@@ -1,363 +1,873 @@
+
 <!DOCTYPE html>
 <html lang="ht">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071426">
-<title>Kalkilatè Trading</title>
+<title>Trading-Helph</title>
+
 <style>
-:root{--bg:#071426;--panel:#10233c;--panel2:#0b1b30;--line:#234462;--cyan:#48d9ff;--green:#39d98a;--red:#ff647c;--gold:#ffc857;--text:#edf7ff;--muted:#9fb5ca}
+:root{
+  --bg:#071426;
+  --panel:#10233c;
+  --panel2:#0b1c31;
+  --line:#244665;
+  --cyan:#48d9ff;
+  --green:#27d99a;
+  --red:#ff647c;
+  --yellow:#ffc857;
+  --text:#edf7ff;
+  --muted:#9eb5ca;
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at top,#123052 0,#071426 48%,#050d19 100%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
-.wrap{max-width:900px;margin:auto;padding:20px 14px 42px}
-header{text-align:center;padding:16px 0 22px}
-.logo{width:54px;height:54px;border-radius:17px;background:linear-gradient(135deg,#48d9ff,#2686ff);display:grid;place-items:center;color:#041322;font-weight:900;font-size:25px;margin:0 auto 12px;box-shadow:0 10px 30px #48d9ff30}
-h1{font-size:25px;margin:0 0 5px;letter-spacing:.2px}
-.subtitle{color:var(--muted);font-size:13px}
-.panel{background:linear-gradient(180deg,#102640,#0b1b30);border:1px solid var(--line);border-radius:18px;padding:18px;margin:13px 0;box-shadow:0 12px 30px #0003}
-h2{font-size:17px;margin:0 0 14px}
-h3{font-size:15px;margin:0 0 10px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.field label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}
-input,select,textarea{width:100%;background:#071729;border:1px solid #2a4b68;border-radius:11px;color:var(--text);padding:12px;font:inherit;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #48d9ff18}
-button{border:0;border-radius:12px;padding:12px 16px;font:700 14px inherit;cursor:pointer}
-.primary{background:linear-gradient(135deg,#48d9ff,#2898ff);color:#041322}
-.secondary{background:#1b3956;color:var(--text);border:1px solid #355876}
-.danger{background:#4a1f31;color:#ffdce2;border:1px solid #824052}
-.success{background:#123e36;color:#baffdf;border:1px solid #287a60}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-.actions button{flex:1;min-width:130px}
-.note{color:var(--muted);font-size:12px;line-height:1.55}
+body{
+  margin:0;
+  padding:18px;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+.container{max-width:850px;margin:auto}
+header{text-align:center;margin:15px 0 25px}
+.logo{
+  display:inline-block;
+  padding:12px 18px;
+  border:1px solid var(--cyan);
+  border-radius:15px;
+  color:var(--cyan);
+  font-size:23px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+.subtitle{color:var(--muted);font-size:13px;margin-top:9px}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:17px;
+  margin-bottom:15px;
+}
+h2{font-size:18px;margin:0 0 15px}
+h3{font-size:15px;margin:0 0 12px}
+label{
+  display:block;
+  color:var(--muted);
+  font-size:13px;
+  margin:12px 0 6px;
+}
+input,select{
+  width:100%;
+  padding:13px;
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:9px;
+  outline:none;
+  font-size:16px;
+}
+input:focus,select:focus{border-color:var(--cyan)}
+button{
+  width:100%;
+  border:0;
+  border-radius:10px;
+  padding:14px;
+  margin-top:13px;
+  background:var(--cyan);
+  color:#061525;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:disabled{opacity:.45;cursor:not-allowed}
+.secondary{
+  background:#1c3b59;
+  color:var(--text);
+  border:1px solid var(--line);
+}
+.success{background:var(--green);color:#04251c}
+.danger{background:var(--red);color:#300611}
+.warning{background:var(--yellow);color:#302000}
 .hidden{display:none!important}
-.msg{padding:12px 13px;border-radius:12px;margin:12px 0;font-size:13px;line-height:1.5;border:1px solid}
-.msg.info{background:#102d43;border-color:#28617d;color:#ccefff}
-.msg.warn{background:#3b3020;border-color:#80622d;color:#ffe6ad}
-.msg.bad{background:#421f2a;border-color:#8b3b50;color:#ffd6df}
-.msg.good{background:#12382f;border-color:#28765b;color:#c9ffe7}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
-.metric{background:#071729;border:1px solid #24445f;border-radius:13px;padding:12px}
-.metric small{display:block;color:var(--muted);font-size:11px}
-.metric strong{display:block;font-size:19px;margin-top:4px}
-.plan{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.trade{background:#071729;border:1px solid #294b68;border-radius:13px;text-align:center;padding:12px 5px}
-.trade .num{font-size:21px;font-weight:900;color:var(--cyan)}
-.trade small{display:block;color:var(--muted);font-size:10px;margin:3px 0}
-.trade b{font-size:15px}
-hr{border:0;border-top:1px solid #24445f;margin:16px 0}
-.pill{display:inline-block;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:800;background:#193a55;color:#bdeeff}
-.lock{font-size:18px;font-weight:800;color:var(--red)}
-footer{text-align:center;color:#7891a9;font-size:11px;padding:20px 0}
-.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.smallbtn{padding:8px 11px;font-size:12px}
-@media(max-width:560px){.grid{grid-template-columns:1fr 1fr}.plan{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:1fr 1fr}.wrap{padding:12px}.panel{padding:15px}}
+.message{
+  padding:13px;
+  border-radius:10px;
+  margin-top:12px;
+  font-size:14px;
+  line-height:1.5;
+}
+.info{background:#123652;border:1px solid #28618a}
+.good{background:#103d34;border:1px solid #21866b}
+.bad{background:#451e2b;border:1px solid #a94359}
+.warn{background:#49391c;border:1px solid #99752d}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.stat{
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:13px;
+}
+.stat small{display:block;color:var(--muted);font-size:12px}
+.stat strong{display:block;margin-top:7px;font-size:20px;overflow-wrap:anywhere}
+.cyan{color:var(--cyan)}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.yellow{color:var(--yellow)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{
+  text-align:left;
+  padding:11px 7px;
+  border-bottom:1px solid var(--line);
+}
+th{color:var(--muted);font-weight:normal}
+td:last-child,th:last-child{text-align:right}
+.current{color:var(--cyan);font-weight:bold}
+.actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.actions button{margin-top:8px}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+.center{text-align:center}
+.timer{font-size:27px;color:var(--yellow);font-weight:bold;margin:12px 0}
+footer{text-align:center;color:var(--muted);font-size:11px;margin:25px 0}
+@media(max-width:500px){
+  body{padding:12px}
+  .grid{grid-template-columns:1fr 1fr}
+  .stat strong{font-size:17px}
+  th,td{font-size:12px;padding:9px 4px}
+}
 </style>
 </head>
+
 <body>
-<div class="wrap">
+<div class="container">
+
 <header>
-  <div class="logo">₿</div>
-  <h1>Kalkilatè Trading</h1>
-  <div class="subtitle">Jesyon risk • Plan operasyon • Pwoteksyon kapital</div>
+  <div class="logo">TRADING-HELPH</div>
+  <div class="subtitle">Kalkilatris entelijan pou jesyon kapital</div>
 </header>
 
-<section id="loginPanel" class="panel">
-  <h2>Antre nan sistèm nan</h2>
-  <div class="field">
-    <label for="loginId">ID itilizatè</label>
-    <input id="loginId" autocomplete="off" placeholder="Antre ID ou">
-  </div>
-  <div class="actions"><button class="primary" id="userLogin">Konekte kòm itilizatè</button><button class="secondary" id="showAdmin">Administratè</button></div>
-  <div id="loginMsg" class="msg info">Itilizatè yo itilize ID aksè komen an. Pa gen kont pèsonèl ni enskripsyon.</div>
-  <div id="adminLoginBox" class="hidden">
-    <hr><h3>Koneksyon administratè</h3>
-    <div class="grid">
-      <div class="field"><label for="adminEmail">Imèl administratè</label><input id="adminEmail" type="email" placeholder="Imèl administratè"></div>
-      <div class="field"><label for="adminCode">Kòd aksè</label><input id="adminCode" type="password" placeholder="Kòd aksè"></div>
-    </div>
-    <div class="actions"><button class="primary" id="adminLogin">Konekte kòm administratè</button></div>
-    <p class="note">Nòt: paske aplikasyon sa a pa gen sèvè, verifikasyon administratè a fèt nan navigatè a. Li pa yon sekirite solid; yon moun ki gen fichye sous la kapab jwenn kòd la.</p>
+<!-- KONEKSYON -->
+<section id="loginCard" class="card">
+  <h2 class="center">Konekte nan Trading-Helph</h2>
+  <p class="small center">Antre ID aksè ou pou ouvri sistèm nan.</p>
+
+  <label for="accessId">ID aksè</label>
+  <input id="accessId" type="password"
+         placeholder="Antre ID ou"
+         autocomplete="off">
+
+  <button id="loginBtn">KONEKTE</button>
+  <div id="loginError" class="message bad hidden">
+    ERÈ: ID ou antre a pa valid.
   </div>
 </section>
 
+<!-- APLIKASYON -->
 <main id="app" class="hidden">
-  <div class="panel toprow">
-    <div><span class="pill" id="rolePill">ITILIZATÈ</span><div style="margin-top:7px;font-weight:800">Byenveni nan Kalkilatè Trading</div></div>
-    <button class="secondary smallbtn" id="logout">Dekonekte</button>
-  </div>
 
-  <section id="userView">
-    <div class="panel">
-      <h2>Paramèt kalkilatè a</h2>
-      <div class="grid">
-        <div class="field"><label for="capital">Kapital depa (€)</label><input id="capital" type="number" min="0.01" step="0.01" value="50"></div>
-        <div class="field"><label for="payout">Payout (%) — fiks</label><input id="payout" type="number" value="92" readonly></div>
-        <div class="field"><label for="target">Objektif pwofi total (€)</label><input id="target" type="number" min="0.01" step="0.01" value="10"></div>
-        <div class="field"><label for="stopLoss">Stop Loss total (€)</label><input id="stopLoss" type="number" min="0.01" step="0.01" value="10"></div>
-        <div class="field"><label for="sessions">Kantite sesyon (1–10)</label><select id="sessions"></select></div>
-        <div class="field"><label for="trades">Operasyon pa sesyon (1–10)</label><select id="trades"></select></div>
+  <section class="card">
+    <h2>Paramèt kalkilatris la</h2>
+
+    <div class="grid">
+      <div>
+        <label for="capitalInput">Kapital depa (€)</label>
+        <input id="capitalInput" type="number" min="0.01"
+               step="0.01" placeholder="Egzanp: 100">
       </div>
-      <div class="actions"><button class="primary" id="calculate">Kalkile plan mwen</button><button class="secondary" id="reset">Reyajiste</button></div>
-      <div class="note" style="margin-top:10px">Payout 92 % la vle di yon pozisyon ki genyen bay 0.92 € pwofi nèt pou chak 1 € ou riske. Kalkil yo awondi anlè nan santim pou pa manke objektif la.</div>
+
+      <div>
+        <label for="targetInput">Objektif pwofi total (€)</label>
+        <input id="targetInput" type="number" min="0.01"
+               step="0.01" placeholder="Egzanp: 10">
+      </div>
+
+      <div>
+        <label for="sessionsInput">Kantite sesyon (1–10)</label>
+        <select id="sessionsInput">
+          <option value="1">1 sesyon</option>
+          <option value="2">2 sesyon</option>
+          <option value="3">3 sesyon</option>
+          <option value="4" selected>4 sesyon</option>
+          <option value="5">5 sesyon</option>
+          <option value="6">6 sesyon</option>
+          <option value="7">7 sesyon</option>
+          <option value="8">8 sesyon</option>
+          <option value="9">9 sesyon</option>
+          <option value="10">10 sesyon</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="attemptsInput">Kantite operasyon (1–10)</label>
+        <select id="attemptsInput">
+          <option value="1">1 operasyon</option>
+          <option value="2">2 operasyon</option>
+          <option value="3" selected>3 operasyon</option>
+          <option value="4">4 operasyon</option>
+          <option value="5">5 operasyon</option>
+          <option value="6">6 operasyon</option>
+          <option value="7">7 operasyon</option>
+          <option value="8">8 operasyon</option>
+          <option value="9">9 operasyon</option>
+          <option value="10">10 operasyon</option>
+        </select>
+      </div>
     </div>
 
-    <div id="resultPanel" class="panel hidden">
-      <div class="toprow"><h2>Rezilta plan an</h2><span class="pill">PAYOUT 92 %</span></div>
-      <div class="metrics">
-        <div class="metric"><small>Objektif pa sesyon</small><strong id="perSession">—</strong></div>
-        <div class="metric"><small>Sesyon chwazi</small><strong id="sessionCount">—</strong></div>
-        <div class="metric"><small>Operasyon pa sesyon</small><strong id="tradeCount">—</strong></div>
+    <button id="calculateBtn">KALKILE PLAN MWEN</button>
+
+    <div id="planError" class="message bad hidden"></div>
+    <div id="advice" class="message hidden"></div>
+  </section>
+
+  <!-- PLAN AK MONTAN YO -->
+  <section id="planCard" class="card hidden">
+    <h2>Rezilta kalkil plan an</h2>
+
+    <div class="grid">
+      <div class="stat">
+        <small>Objektif total</small>
+        <strong id="showTarget" class="cyan">0 €</strong>
       </div>
-      <div id="planWarning"></div>
-      <div id="plans"></div>
-      <div class="msg warn">Enpòtan: plan sa a se yon kalkil matematik, li pa garanti okenn trade ap genyen. Si tout operasyon yo pèdi, objektif la pap reyalize. Pa janm depase Stop Loss ou fikse a.</div>
+      <div class="stat">
+        <small>Objektif pa sesyon</small>
+        <strong id="showSessionGoal">0 €</strong>
+      </div>
+      <div class="stat">
+        <small>Kapital depa</small>
+        <strong id="showStartingCapital">0 €</strong>
+      </div>
+      <div class="stat">
+        <small>Payout</small>
+        <strong>92%</strong>
+      </div>
     </div>
 
-    <div class="panel">
-      <h2>Swiv rezilta sesyon an</h2>
+    <h3 style="margin-top:20px">Montan operasyon yo si gen pèt</h3>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Operasyon</th>
+            <th>Montan</th>
+            <th>Si li pèdi</th>
+          </tr>
+        </thead>
+        <tbody id="planTable"></tbody>
+      </table>
+    </div>
+
+    <div id="riskInfo" class="message info"></div>
+    <button id="startBtn" class="success">KÒMANSE PLAN AN</button>
+  </section>
+
+  <!-- SUIVI -->
+  <section id="tracker" class="hidden">
+
+    <section class="card">
+      <h2>Swivi Trading-Helph</h2>
+
       <div class="grid">
-        <div class="field"><label for="sessionSelect">Sesyon aktyèl</label><select id="sessionSelect"><option value="1">Sesyon 1</option></select></div>
-        <div class="field"><label for="tradeSelect">Nimewo operasyon</label><select id="tradeSelect"><option value="1">Operasyon 1</option></select></div>
+        <div class="stat">
+          <small>Kapital aktyèl</small>
+          <strong id="currentCapital" class="cyan">0 €</strong>
+        </div>
+        <div class="stat">
+          <small>Rezilta nèt total</small>
+          <strong id="netResult">0 €</strong>
+        </div>
+        <div class="stat">
+          <small>Sesyon aktyèl</small>
+          <strong id="currentSession">1 / 4</strong>
+        </div>
+        <div class="stat">
+          <small>Objektif sesyon an</small>
+          <strong id="currentGoal">0 €</strong>
+        </div>
+        <div class="stat">
+          <small>Pèt akimile sesyon an</small>
+          <strong id="currentLoss" class="red">0 €</strong>
+        </div>
+        <div class="stat">
+          <small>Operasyon ki rete</small>
+          <strong id="remainingAttempts">0</strong>
+        </div>
       </div>
+    </section>
+
+    <section class="card center">
+      <h2>Operasyon aktyèl la</h2>
+      <div class="small">Montan ou dwe itilize pou operasyon sa a</div>
+      <div id="currentStake"
+           style="font-size:36px;font-weight:bold;color:var(--cyan);margin:15px 0">
+        0 €
+      </div>
+
+      <div id="operationMessage" class="message info">
+        Antre rezilta operasyon an lè li fini.
+      </div>
+
       <div class="actions">
-        <button class="success" id="won">Trade genyen</button>
-        <button class="danger" id="lost">Trade pèdi</button>
+        <button id="lossBtn" class="danger">PÈT</button>
+        <button id="winBtn" class="success">PWOFi</button>
       </div>
-      <div id="trackerMsg" class="msg info">Kalkile yon plan anvan ou anrejistre rezilta yo. Swivi a fèt sèlman sou aparèy sa a epi li pa verifye rezilta broker la.</div>
-      <div class="metrics">
-        <div class="metric"><small>Pèt konte nan swivi</small><strong id="lossTotal">0.00 €</strong></div>
-        <div class="metric"><small>Pwofi nèt konte</small><strong id="netTotal">0.00 €</strong></div>
-        <div class="metric"><small>Estati</small><strong id="statusText">Pare</strong></div>
-      </div>
-    </div>
+    </section>
 
-    <div class="panel">
-      <h2>Voye mesaj bay administratè</h2>
-      <div class="field"><label for="userMessage">Ekri mesaj ou</label><textarea id="userMessage" rows="4" placeholder="Ekri sijesyon ou oswa eksplike pwoblèm ou..."></textarea></div>
-      <div class="actions"><button class="primary" id="sendMessage">Voye pa imèl</button></div>
-      <p class="note">Bouton an ap ouvri aplikasyon imèl telefòn ou. Mesaj la pa estoke nan aplikasyon sa a.</p>
-    </div>
+    <section class="card">
+      <h3>Pwogrè objektif total</h3>
+      <div class="stat">
+        <small>Objektif ki deja reyalize nèt</small>
+        <strong id="progressText">0 € / 0 €</strong>
+      </div>
+    </section>
+
   </section>
 
-  <section id="adminView" class="hidden">
-    <div class="panel">
-      <h2>Zòn administratè</h2>
-      <div class="msg info">Aplikasyon sa a pa gen sèvè oswa bazdone. Administratè a pa ka wè mesaj itilizatè yo anndan yon dashboard; mesaj yo rive dirèkteman nan imèl la lè itilizatè a voye yo.</div>
-      <div class="metric"><small>Imèl pou resevwa mesaj</small><strong style="font-size:15px">massiyonreginald80@gmail.com</strong></div>
-      <div class="actions"><button class="primary" id="openInbox">Louvri imèl administratè a</button></div>
-    </div>
+  <!-- BLOKAJ -->
+  <section id="lockCard" class="card hidden center">
+    <h2 class="yellow">SISTÈM NAN AN PAZ</h2>
+    <p id="lockDescription" class="small">
+      Tout operasyon sesyon sa a fini nan pèt.
+    </p>
+    <div id="timer" class="timer">05:00:00</div>
+    <p class="small">Tanpri tann blokaj la fini anvan ou rekòmanse.</p>
+    <button id="restartSessionBtn" class="success hidden">
+      REKÒMANSE MENM SESYON AN
+    </button>
   </section>
+
+  <!-- FINI -->
+  <section id="finishedCard" class="card hidden center">
+    <h2 class="green">FELISITASYON!</h2>
+    <p>Ou rive nan objektif pwofi total ou te fikse a.</p>
+    <div id="finalResult" class="timer"></div>
+  </section>
+
+  <section class="card">
+    <button id="newPlanBtn" class="secondary">
+      NOUVO PLAN / REKALKILE
+    </button>
+    <p class="small">
+      Nouvo plan an ap efase pwogrè plan aktyèl la sou paj sa a.
+    </p>
+  </section>
+
 </main>
-<footer>Kalkilatè Trading • Zouti kalkil ak jesyon risk. Pa yon sèvis finansye ni yon garanti pwofi.</footer>
+
+<footer>
+  TRADING-HELPH • Payout kalkil: 92%<br>
+  Zouti kalkil sèlman. Pa gen garanti pwofi nan trading.
+</footer>
+
 </div>
+
 <script>
 "use strict";
-const USER_ID = "VIP2002M505";
-const ADMIN_EMAIL = "massiyonreginald80@gmail.com";
-const ADMIN_CODE = "2002M505";
+
+/* ==============================
+   KONFIGIRASYON
+============================== */
+
+const ACCESS_ID = "VIP2002M505R";
 const PAYOUT = 0.92;
-const LOCK_MS = 5 * 60 * 60 * 1000;
-let currentRole = "";
-let planData = null;
-let tracker = {session:1, trade:1, sessionLoss:0, totalLoss:0, net:0, stopped:false, completedSessions:[]};
+const LOCK_DURATION = 5 * 60 * 60 * 1000;
 
 const $ = id => document.getElementById(id);
-const euro = n => (Number(n)||0).toFixed(2) + " €";
-const centsUp = n => Math.ceil((n - 1e-10) * 100) / 100;
 
-function fillSelect(id){
-  const el=$(id); el.innerHTML="";
-  for(let i=1;i<=10;i++){const o=document.createElement("option");o.value=i;o.textContent=i;el.appendChild(o);}
-}
-fillSelect("sessions"); fillSelect("trades");
+let plan = null;
 
-function getLock(){
-  try { const v=localStorage.getItem("kt_lock_until"); return v ? Number(v) : 0; }
-  catch(e){ return 0; }
-}
-function setLock(reason){
-  try { localStorage.setItem("kt_lock_until", String(Date.now()+LOCK_MS)); localStorage.setItem("kt_lock_reason",reason); }
-  catch(e){}
-}
-function checkLock(){
-  const until=getLock();
-  if(until>Date.now()){
-    const mins=Math.ceil((until-Date.now())/60000);
-    $("trackerMsg").className="msg bad";
-    $("trackerMsg").innerHTML="<strong>Dezole, limit pèt atenn.</strong><br>Nouvo operasyon bloke. Tan ki rete: "+mins+" minit.";
-    $("statusText").textContent="Bloke";
-    return true;
-  }
-  if(until){try{localStorage.removeItem("kt_lock_until");localStorage.removeItem("kt_lock_reason");}catch(e){}}
-  return false;
-}
-function showApp(role){
-  currentRole=role;$("loginPanel").classList.add("hidden");$("app").classList.remove("hidden");
-  $("rolePill").textContent=role==="admin"?"ADMINISTRATÈ":"ITILIZATÈ";
-  $("userView").classList.toggle("hidden",role!=="user");
-  $("adminView").classList.toggle("hidden",role!=="admin");
-}
-$("showAdmin").onclick=()=>$("adminLoginBox").classList.toggle("hidden");
-$("userLogin").onclick=()=>{
-  const id=$("loginId").value.trim();
-  if(id!==USER_ID){$("loginMsg").className="msg bad";$("loginMsg").textContent="ID sa a pa kòrèk. Verifye ID ou epi eseye ankò.";return;}
-  showApp("user");
-  if(checkLock()) return;
+let state = {
+  started:false,
+  finished:false,
+  capital:0,
+  startingCapital:0,
+  target:0,
+  sessions:0,
+  attempts:0,
+  session:1,
+  attemptsUsed:0,
+  sessionLoss:0,
+  net:0,
+  currentStake:0,
+  lockUntil:0,
+  timerInterval:null
 };
-$("adminLogin").onclick=()=>{
-  const email=$("adminEmail").value.trim().toLowerCase();
-  const code=$("adminCode").value;
-  if(email!==ADMIN_EMAIL.toLowerCase()||code!==ADMIN_CODE){$("loginMsg").className="msg bad";$("loginMsg").textContent="Imèl oswa kòd administratè a pa kòrèk.";return;}
-  showApp("admin");
-};
-$("logout").onclick=()=>{currentRole="";$("app").classList.add("hidden");$("loginPanel").classList.remove("hidden");$("loginId").value="";};
 
-function buildPlan(capital,target,stop,sessions,trades){
-  const perSession=centsUp(target/sessions);
-  const plans=[];
-  for(let s=1;s<=sessions;s++){
-    let losses=0, ops=[], blocked=false;
-    for(let t=1;t<=trades;t++){
-      const stake=centsUp((losses+perSession)/PAYOUT);
-      const exposure=centsUp(losses+stake);
-      const maxRisk=Math.min(stop,capital);
-      if(exposure>maxRisk+1e-9){
-        blocked=true;
-        break;
-      }
-      ops.push({number:t,stake,priorLoss:losses,winNet:centsUp(stake*PAYOUT*100)/100,exposure});
-      losses=centsUp(losses+stake);
-    }
-    plans.push({session:s,goal:perSession,ops,blocked,required:ops.length<trades?centsUp(losses+centsUp((losses+perSession)/PAYOUT)):losses});
-  }
-  return {perSession,plans};
+/* ==============================
+   FONKSYON MATEMATIK
+============================== */
+
+function roundUpCent(value){
+  return Math.ceil((value - 0.000000001) * 100) / 100;
 }
-function calculate(){
-  const capital=Number($("capital").value),target=Number($("target").value),stop=Number($("stopLoss").value);
-  const sessions=Number($("sessions").value),trades=Number($("trades").value);
-  if(!Number.isFinite(capital)||!Number.isFinite(target)||!Number.isFinite(stop)||capital<=0||target<=0||stop<=0){
-    $("resultPanel").classList.remove("hidden");$("planWarning").innerHTML='<div class="msg bad">Antre montan pozitif pou kapital, objektif pwofi ak Stop Loss.</div>';$("plans").innerHTML="";return;
-  }
-  if(stop>capital){
-    $("resultPanel").classList.remove("hidden");$("planWarning").innerHTML='<div class="msg bad">Stop Loss la pa kapab pi gwo pase kapital la. Diminye Stop Loss la oswa korije kapital la.</div>';$("plans").innerHTML="";return;
-  }
-  const result=buildPlan(capital,target,stop,sessions,trades);
-  planData={capital,target,stop,sessions,trades,...result};
-  $("resultPanel").classList.remove("hidden");
-  $("perSession").textContent=euro(result.perSession);
-  $("sessionCount").textContent=sessions;
-  $("tradeCount").textContent=trades;
-  $("sessionSelect").innerHTML="";
-  for(let i=1;i<=sessions;i++){const o=document.createElement("option");o.value=i;o.textContent="Sesyon "+i;$("sessionSelect").appendChild(o);}
-  $("tradeSelect").innerHTML="";
-  for(let i=1;i<=trades;i++){const o=document.createElement("option");o.value=i;o.textContent="Operasyon "+i;$("tradeSelect").appendChild(o);}
-  tracker={session:1,trade:1,sessionLoss:0,totalLoss:0,net:0,stopped:false,completedSessions:[]};
-  $("sessionSelect").value="1";$("tradeSelect").value="1";updateTracker();
-  const failed=result.plans.filter(p=>p.blocked);
-  if(failed.length){
-    $("planWarning").innerHTML='<div class="msg warn"><strong>Plan an depase limit risk la.</strong> Pou paramèt sa yo, kapital la oswa Stop Loss la pa pèmèt prepare tout operasyon ou mande yo. Sistèm nan montre sèlman operasyon ki antre nan limit la; li pap rekòmande depase Stop Loss la.</div>';
-  }else{
-    $("planWarning").innerHTML='<div class="msg good">Plan an antre nan limit kapital ak Stop Loss ou fikse a. Chak operasyon ki genyen nan plan an ta bay objektif nèt sesyon an apre rekiperasyon pèt ki parèt anvan li.</div>';
-  }
-  renderPlans();
+
+function money(value){
+  return Number(value).toLocaleString("fr-FR",{
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  }) + " €";
 }
-function renderPlans(){
-  if(!planData)return;
-  $("plans").innerHTML="";
-  planData.plans.forEach(p=>{
-    const section=document.createElement("div");section.className="panel";section.style.margin="12px 0";section.style.padding="14px";
-    const title=document.createElement("h3");title.textContent="Sesyon "+p.session+" — Objektif "+euro(p.goal);section.appendChild(title);
-    const row=document.createElement("div");row.className="plan";
-    p.ops.forEach(op=>{
-      const card=document.createElement("div");card.className="trade";
-      const num=document.createElement("div");num.className="num";num.textContent=op.number;
-      const small=document.createElement("small");small.textContent="Montan pozisyon";
-      const val=document.createElement("b");val.textContent=euro(op.stake);
-      card.append(num,small,val);row.appendChild(card);
-    });
-    section.appendChild(row);
-    if(p.blocked){const warn=document.createElement("div");warn.className="msg bad";warn.textContent="Stop Loss oswa kapital la pa pèmèt prepare plis operasyon pou sesyon sa a. Plan an kanpe apre "+p.ops.length+" operasyon.";section.appendChild(warn);}
-    $("plans").appendChild(section);
+
+function calculateStake(loss, goal){
+  return roundUpCent((loss + goal) / PAYOUT);
+}
+
+function createPlan(capital,target,sessions,attempts){
+  const sessionGoal = target / sessions;
+  const amounts = [];
+  let accumulatedLoss = 0;
+
+  for(let i=0;i<attempts;i++){
+    const stake = calculateStake(accumulatedLoss,sessionGoal);
+    amounts.push(stake);
+    accumulatedLoss = roundUpCent(accumulatedLoss + stake);
+  }
+
+  const maximumCycleLoss = accumulatedLoss;
+
+  return {
+    capital,
+    target,
+    sessions,
+    attempts,
+    sessionGoal,
+    amounts,
+    maximumCycleLoss
+  };
+}
+
+/* ==============================
+   KONEKSYON
+============================== */
+
+$("loginBtn").addEventListener("click",login);
+
+$("accessId").addEventListener("keydown",function(e){
+  if(e.key === "Enter") login();
+});
+
+function login(){
+  const entered = $("accessId").value.trim();
+
+  if(entered !== ACCESS_ID){
+    $("loginError").classList.remove("hidden");
+    return;
+  }
+
+  $("loginError").classList.add("hidden");
+  $("loginCard").classList.add("hidden");
+  $("app").classList.remove("hidden");
+}
+
+/* ==============================
+   KALKILE PLAN
+============================== */
+
+$("calculateBtn").addEventListener("click",preparePlan);
+
+function preparePlan(){
+  hidePlanMessages();
+
+  const capital = Number($("capitalInput").value);
+  const target = Number($("targetInput").value);
+  const sessions = Number($("sessionsInput").value);
+  const attempts = Number($("attemptsInput").value);
+
+  if(!Number.isFinite(capital) || capital <= 0){
+    showPlanError("Tanpri antre yon kapital depa ki valab.");
+    return;
+  }
+
+  if(!Number.isFinite(target) || target <= 0){
+    showPlanError("Tanpri antre yon objektif pwofi ki valab.");
+    return;
+  }
+
+  if(sessions < 1 || sessions > 10 ||
+     attempts < 1 || attempts > 10){
+    showPlanError("Kantite sesyon ak operasyon dwe ant 1 ak 10.");
+    return;
+  }
+
+  plan = createPlan(capital,target,sessions,attempts);
+
+  displayPlan();
+}
+
+function hidePlanMessages(){
+  $("planError").classList.add("hidden");
+  $("advice").classList.add("hidden");
+  $("planCard").classList.add("hidden");
+}
+
+function showPlanError(message){
+  $("planError").textContent = message;
+  $("planError").classList.remove("hidden");
+}
+
+function displayPlan(){
+  $("planCard").classList.remove("hidden");
+
+  $("showTarget").textContent = money(plan.target);
+  $("showSessionGoal").textContent = money(plan.sessionGoal);
+  $("showStartingCapital").textContent = money(plan.capital);
+
+  const tbody = $("planTable");
+  tbody.innerHTML = "";
+
+  plan.amounts.forEach((amount,index)=>{
+    const tr = document.createElement("tr");
+
+    const td1 = document.createElement("td");
+    const td2 = document.createElement("td");
+    const td3 = document.createElement("td");
+
+    td1.textContent = (index+1) + "yèm";
+    td2.textContent = money(amount);
+    td3.textContent = index === plan.amounts.length-1
+      ? "Dènye"
+      : "Si pèt";
+
+    tr.append(td1,td2,td3);
+    tbody.appendChild(tr);
   });
-}
-$("calculate").onclick=calculate;
-$("reset").onclick=()=>{
-  $("capital").value="50";$("payout").value="92";$("target").value="10";$("stopLoss").value="10";$("sessions").value="1";$("trades").value="1";
-  $("resultPanel").classList.add("hidden");planData=null;
-  tracker={session:1,trade:1,sessionLoss:0,totalLoss:0,net:0,stopped:false,completedSessions:[]};updateTracker();
-};
-$("sessionSelect").onchange=()=>{tracker.session=Number($("sessionSelect").value);tracker.trade=1;$("tradeSelect").value="1";tracker.sessionLoss=0;updateTracker();};
-$("tradeSelect").onchange=()=>{tracker.trade=Number($("tradeSelect").value);};
-function updateTracker(){
-  $("lossTotal").textContent=euro(tracker.totalLoss);
-  $("netTotal").textContent=euro(tracker.net);
-  $("statusText").textContent=tracker.stopped?"Bloke":tracker.completedSessions.includes(tracker.session)?"Sesyon fini":"An kou";
-}
-function recordResult(won){
-  if(!planData){$("trackerMsg").className="msg warn";$("trackerMsg").textContent="Tanpri kalkile plan an anvan ou antre rezilta.";return;}
-  if(checkLock())return;
-  if(tracker.stopped){return;}
-  const p=planData.plans[tracker.session-1];
-  if(!p||tracker.completedSessions.includes(tracker.session)){return;}
-  const op=p.ops.find(x=>x.number===tracker.trade);
-  if(!op){$("trackerMsg").className="msg bad";$("trackerMsg").textContent="Pa gen operasyon sa a nan plan ki antre nan limit risk la.";return;}
-  const remainingStop=centsUp(planData.stop-tracker.totalLoss);
-  if(op.stake>remainingStop+1e-9){
-    tracker.stopped=true;setLock("stop");
-    $("trackerMsg").className="msg bad";
-    $("trackerMsg").innerHTML="<strong>Dezole, limit pèt atenn.</strong><br>Montan pwochen operasyon an depase limit Stop Loss ki rete a. Sistèm nan kanpe plan an epi bloke nouvo operasyon pandan 5 èdtan.";
-    updateTracker();return;
-  }
-  if(won){
-    const profit=centsUp(op.stake*PAYOUT*100)/100-tracker.sessionLoss;
-    tracker.net=centsUp(tracker.net+profit);
-    tracker.completedSessions.push(tracker.session);
-    $("trackerMsg").className="msg good";
-    $("trackerMsg").textContent="Trade genyen. Sesyon "+tracker.session+" fini. Pwofi nèt sesyon sa a: "+euro(profit)+".";
-    if(tracker.net>=planData.target-0.01){
-      setLock("objective");
-      $("trackerMsg").innerHTML="<strong>Objektif atenn. Mèsi!</strong><br>Objektif pwofi a rive. Kalkilatè a bloke nouvo operasyon pandan 5 èdtan.";
-    }else if(tracker.completedSessions.length>=planData.sessions){
-      $("trackerMsg").textContent+=" Tout sesyon ki te chwazi yo fini.";
-    }else{
-      tracker.session=Math.min(tracker.session+1,planData.sessions);tracker.trade=1;
-      $("sessionSelect").value=String(tracker.session);$("tradeSelect").value="1";
-    }
+
+  $("riskInfo").textContent =
+    "Si tout " + plan.attempts +
+    " operasyon yo pèdi youn apre lòt, pèt total sesyon sa a kapab rive " +
+    money(plan.maximumCycleLoss) +
+    ". Kapital ou dwe kapab sipòte montan sa a pou kouvri tout operasyon planifye yo.";
+
+  const canAfford = plan.capital >= plan.maximumCycleLoss;
+
+  if(!canAfford){
+    const advice = $("advice");
+    advice.className = "message warn";
+    advice.classList.remove("hidden");
+
+    advice.textContent =
+      "ATANSYON: Kapital ou pa sifi pou kouvri tout operasyon plan sa a. " +
+      "Trading-Helph konseye ou diminye kantite sesyon yo oswa kantite operasyon apre pèt yo, " +
+      "oswa itilize yon objektif pwofi ki pi ba. Chanje paramèt yo epi rekalkile plan an.";
+
+    $("startBtn").disabled = true;
+    $("startBtn").textContent = "KAPITAL PA SIFI";
   }else{
-    tracker.sessionLoss=centsUp(tracker.sessionLoss+op.stake);
-    tracker.totalLoss=centsUp(tracker.totalLoss+op.stake);
-    tracker.net=centsUp(tracker.net-op.stake);
-    const totalStop=planData.stop;
-    if(tracker.totalLoss>=totalStop-0.001){
-      tracker.stopped=true;setLock("stop");
-      $("trackerMsg").className="msg bad";
-      $("trackerMsg").innerHTML="<strong>Dezole, limit pèt atenn.</strong><br>Stop Loss ou fikse a rive. Sistèm nan bloke nouvo operasyon pandan 5 èdtan.";
-    }else if(tracker.trade>=planData.trades||tracker.trade>=p.ops.length){
-      tracker.completedSessions.push(tracker.session);
-      $("trackerMsg").className="msg warn";
-      $("trackerMsg").textContent="Echèk sesyon "+tracker.session+". Tout operasyon ki te disponib yo pèdi. Pwochen sesyon an rekòmanse ak montan baz li, men pèt sesyon sa a rete konte nan kapital la.";
-      if(tracker.session<planData.sessions){tracker.session++;tracker.trade=1;tracker.sessionLoss=0;$("sessionSelect").value=String(tracker.session);$("tradeSelect").value="1";}
-      else {tracker.stopped=true;}
-    }else{
-      tracker.trade++;
-      $("tradeSelect").value=String(tracker.trade);
-      $("trackerMsg").className="msg warn";
-      $("trackerMsg").textContent="Operasyon pèdi. Pèt sesyon an: "+euro(tracker.sessionLoss)+". Gade montan pwochen operasyon an nan plan an.";
-    }
+    $("advice").className = "message good";
+    $("advice").classList.remove("hidden");
+    $("advice").textContent =
+      "Plan sa a antre nan kapital ou pou yon seri operasyon. " +
+      "Sa pa garanti pwofi, epi pèt ki repete apre rekòmansman ka depase estimasyon sa a.";
+
+    $("startBtn").disabled = false;
+    $("startBtn").textContent = "KÒMANSE PLAN AN";
   }
-  updateTracker();
 }
-$("won").onclick=()=>recordResult(true);
-$("lost").onclick=()=>recordResult(false);
-$("sendMessage").onclick=()=>{
-  const body=$("userMessage").value.trim();
-  if(!body){$("trackerMsg").className="msg warn";$("trackerMsg").textContent="Ekri mesaj ou anvan ou peze voye.";return;}
-  const subject=encodeURIComponent("Mesaj itilizatè - Kalkilatè Trading");
-  const mailBody=encodeURIComponent(body+"\n\nAplikasyon: Kalkilatè Trading");
-  location.href="mailto:"+ADMIN_EMAIL+"?subject="+subject+"&body="+mailBody;
-};
-$("openInbox").onclick=()=>{location.href="mailto:"+ADMIN_EMAIL;};
-updateTracker();
+
+/* ==============================
+   KÒMANSE PLAN
+============================== */
+
+$("startBtn").addEventListener("click",startPlan);
+
+function startPlan(){
+  if(!plan) return;
+  if(plan.capital < plan.maximumCycleLoss) return;
+
+  clearTimer();
+
+  state = {
+    started:true,
+    finished:false,
+    capital:plan.capital,
+    startingCapital:plan.capital,
+    target:plan.target,
+    sessions:plan.sessions,
+    attempts:plan.attempts,
+    session:1,
+    attemptsUsed:0,
+    sessionLoss:0,
+    net:0,
+    currentStake:plan.amounts[0],
+    lockUntil:0,
+    timerInterval:null
+  };
+
+  $("planCard").classList.add("hidden");
+  $("tracker").classList.remove("hidden");
+  $("lockCard").classList.add("hidden");
+  $("finishedCard").classList.add("hidden");
+
+  renderTracker();
+}
+
+/* ==============================
+   SWIV KALKIL
+============================== */
+
+function renderTracker(){
+  $("currentCapital").textContent = money(state.capital);
+
+  $("netResult").textContent = money(state.net);
+  $("netResult").className =
+    state.net >= 0 ? "green" : "red";
+
+  $("currentSession").textContent =
+    state.session + " / " + state.sessions;
+
+  $("currentGoal").textContent = money(plan.sessionGoal);
+
+  $("currentLoss").textContent = money(state.sessionLoss);
+
+  $("remainingAttempts").textContent =
+    Math.max(0,state.attempts-state.attemptsUsed);
+
+  $("currentStake").textContent = money(state.currentStake);
+
+  $("progressText").textContent =
+    money(Math.max(0,state.net)) + " / " + money(state.target);
+
+  const enoughCapital = state.currentStake <= state.capital;
+
+  $("lossBtn").disabled = !enoughCapital;
+  $("winBtn").disabled = !enoughCapital;
+
+  if(!enoughCapital){
+    $("operationMessage").className = "message warn";
+    $("operationMessage").textContent =
+      "Kapital ki rete a pa sifi pou pwochen operasyon an. " +
+      "Sistèm nan bloke operasyon an pou pwoteje kapital ou. " +
+      "Ou ka rekalkile yon nouvo plan ki pi piti.";
+  }else{
+    $("operationMessage").className = "message info";
+    $("operationMessage").textContent =
+      "Antre rezilta operasyon an lè li fini. " +
+      "Pwochen montan an ap kalkile otomatikman si gen pèt.";
+  }
+}
+
+/* ==============================
+   ANREJISTRE PÈT
+============================== */
+
+$("lossBtn").addEventListener("click",recordLoss);
+
+function recordLoss(){
+  if(!state.started || state.finished || state.lockUntil) return;
+
+  const stake = state.currentStake;
+
+  if(stake > state.capital){
+    renderTracker();
+    return;
+  }
+
+  state.capital = roundUpCent(state.capital - stake);
+  state.net = roundUpCent(state.net - stake);
+  state.sessionLoss = roundUpCent(state.sessionLoss + stake);
+  state.attemptsUsed++;
+
+  if(state.attemptsUsed >= state.attempts){
+    activateLock();
+    return;
+  }
+
+  state.currentStake =
+    calculateStake(state.sessionLoss,plan.sessionGoal);
+
+  renderTracker();
+}
+
+/* ==============================
+   ANREJISTRE VIKTWA
+============================== */
+
+$("winBtn").addEventListener("click",recordWin);
+
+function recordWin(){
+  if(!state.started || state.finished || state.lockUntil) return;
+
+  const stake = state.currentStake;
+  const profit = roundUpCent(stake * PAYOUT);
+
+  if(stake > state.capital){
+    renderTracker();
+    return;
+  }
+
+  state.capital = roundUpCent(state.capital + profit);
+  state.net = roundUpCent(state.net + profit);
+
+  const sessionNet = roundUpCent(profit - state.sessionLoss);
+
+  if(sessionNet + 0.000001 < plan.sessionGoal){
+    $("operationMessage").className = "message warn";
+    $("operationMessage").textContent =
+      "Rezilta sesyon an poko rive nan objektif li. Verifye kalkil la.";
+    renderTracker();
+    return;
+  }
+
+  state.sessionLoss = 0;
+  state.attemptsUsed = 0;
+
+  if(state.session >= state.sessions ||
+     state.net + 0.000001 >= state.target){
+    finishPlan();
+    return;
+  }
+
+  state.session++;
+
+  state.currentStake =
+    calculateStake(0,plan.sessionGoal);
+
+  renderTracker();
+}
+
+/* ==============================
+   BLOKAJ 5 ÈDTAN
+============================== */
+
+function activateLock(){
+  state.lockUntil = Date.now() + LOCK_DURATION;
+
+  $("tracker").classList.add("hidden");
+  $("lockCard").classList.remove("hidden");
+  $("restartSessionBtn").classList.add("hidden");
+
+  $("lockDescription").textContent =
+    "Tout " + state.attempts +
+    " operasyon sesyon " + state.session +
+    " an fini nan pèt. Pèt yo rete konte nan kapital la. " +
+    "Apre 5 èdtan, ou kapab rekòmanse menm sesyon an.";
+
+  runTimer();
+}
+
+function runTimer(){
+  clearTimer();
+  updateTimer();
+
+  state.timerInterval = setInterval(updateTimer,1000);
+}
+
+function updateTimer(){
+  const remaining = state.lockUntil - Date.now();
+
+  if(remaining <= 0){
+    clearTimer();
+    $("timer").textContent = "00:00:00";
+    $("restartSessionBtn").classList.remove("hidden");
+    $("lockDescription").textContent =
+      "Blokaj la fini. Ou kapab rekòmanse menm sesyon an. " +
+      "Pèt anvan yo toujou konte.";
+    return;
+  }
+
+  const hours = Math.floor(remaining / 3600000);
+  const minutes = Math.floor((remaining % 3600000) / 60000);
+  const seconds = Math.floor((remaining % 60000) / 1000);
+
+  $("timer").textContent =
+    String(hours).padStart(2,"0") + ":" +
+    String(minutes).padStart(2,"0") + ":" +
+    String(seconds).padStart(2,"0");
+}
+
+function clearTimer(){
+  if(state.timerInterval){
+    clearInterval(state.timerInterval);
+    state.timerInterval = null;
+  }
+}
+
+/* ==============================
+   REKÒMANSE MENM SESYON
+============================== */
+
+$("restartSessionBtn").addEventListener("click",restartSession);
+
+function restartSession(){
+  if(!state.lockUntil || Date.now() < state.lockUntil) return;
+
+  state.lockUntil = 0;
+  state.attemptsUsed = 0;
+
+  state.currentStake =
+    calculateStake(state.sessionLoss,plan.sessionGoal);
+
+  $("lockCard").classList.add("hidden");
+  $("tracker").classList.remove("hidden");
+
+  renderTracker();
+}
+
+/* ==============================
+   FINI PLAN
+============================== */
+
+function finishPlan(){
+  state.finished = true;
+  state.started = false;
+
+  $("tracker").classList.add("hidden");
+  $("lockCard").classList.add("hidden");
+  $("finishedCard").classList.remove("hidden");
+
+  $("finalResult").textContent = money(state.net);
+}
+
+/* ==============================
+   NOUVO PLAN
+============================== */
+
+$("newPlanBtn").addEventListener("click",resetPlan);
+
+function resetPlan(){
+  clearTimer();
+
+  plan = null;
+
+  state = {
+    started:false,
+    finished:false,
+    capital:0,
+    startingCapital:0,
+    target:0,
+    sessions:0,
+    attempts:0,
+    session:1,
+    attemptsUsed:0,
+    sessionLoss:0,
+    net:0,
+    currentStake:0,
+    lockUntil:0,
+    timerInterval:null
+  };
+
+  $("tracker").classList.add("hidden");
+  $("lockCard").classList.add("hidden");
+  $("finishedCard").classList.add("hidden");
+  $("planCard").classList.add("hidden");
+  $("planError").classList.add("hidden");
+  $("advice").classList.add("hidden");
+
+  $("capitalInput").value = "";
+  $("targetInput").value = "";
+  $("sessionsInput").value = "4";
+  $("attemptsInput").value = "3";
+
+  window.scrollTo(0,0);
+}
 </script>
+
 </body>
 </html>
